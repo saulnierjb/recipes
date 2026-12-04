@@ -197,6 +197,7 @@
     stalk:{ en: ["stalk","stalks"],        fr: ["tige","tiges"],              zh: ["根","根"],       step: 0.5 },
     clove:{ en: ["clove","cloves"],        fr: ["gousse","gousses"],          zh: ["瓣","瓣"],       step: 1 },
     tbsp: { en: ["tbsp","tbsp"],           fr: ["c. à s.","c. à s."],         zh: ["大匙","大匙"],   step: 0.5 },
+    tsp:  { en: ["tsp","tsp"],             fr: ["c. à c.","c. à c."],         zh: ["小匙","小匙"],   step: 0.25 },
     serv: { en: ["serving","servings"],    fr: ["portion","portions"],        zh: ["人份","人份"],   step: 0.5 },
     bag:  { en: ["bag","bags"],            fr: ["sachet","sachets"],          zh: ["包","包"],       step: 0.5 },
     bund: { en: ["bundle","bundles"],      fr: ["paquet","paquets"],          zh: ["把","把"],       step: 0.5 },
@@ -428,6 +429,87 @@
       ]
     },
     {
+      // Source: The French Cooking Academy, "Le Poulet à la Bière" (4 servings), with boneless skin-on
+      // thighs, onions, a stock-cube broth, morels and more cream. 2-person base = 3 thighs (~600 g).
+      id: "beerchicken", def: 0,
+      name: { en: "Chicken in Beer", fr: "Poulet à la bière", zh: "啤酒燉雞" },
+      short: { en: "Beer chicken", fr: "Poulet bière", zh: "啤酒燉雞" },
+      time: "~2 h",
+      note: { en: "Northern French braise: Belgian beer, juniper, lardons, mushrooms and cream", fr: "Plat mijoté du Nord : bière belge, genièvre, lardons, champignons et crème", zh: "法國北部燉菜：比利時啤酒、杜松子、培根丁、蘑菇和鮮奶油" },
+      groups: [
+        { label: { en: "Chicken and braise", fr: "Poulet et mijotage", zh: "雞肉與燉煮" }, items: [
+          { n: { en: "Boneless chicken thighs, skin on", fr: "Hauts de cuisse de poulet désossés, avec la peau", zh: "帶皮去骨雞腿排" }, q: 3, u: "pc", approx: true },
+          { n: { en: "Salt and black pepper", fr: "Sel et poivre noir", zh: "鹽和黑胡椒" }, q: { txt: { en: "to taste", fr: "selon le goût", zh: "適量" } } },
+          { n: { en: "Flour (half to coat, half in the pot)", fr: "Farine (moitié pour enrober, moitié dans la cocotte)", zh: "麵粉（一半裹雞肉，一半撒進鍋裡）" }, q: 2, u: "tbsp" },
+          { n: { en: "Smoked lardons", fr: "Lardons fumés", zh: "煙燻培根丁" }, q: 120, u: "g" },
+          { n: { en: "Lard or oil, if the lardon fat runs short", fr: "Saindoux ou huile, si le gras des lardons ne suffit pas", zh: "豬油或植物油（培根油不夠時）" }, q: 1, u: "tbsp" },
+          { n: { en: "Onion, sliced", fr: "Oignon, émincé", zh: "洋蔥，切絲" }, q: 1, u: "pc" },
+          { n: { en: "Butter", fr: "Beurre", zh: "奶油" }, q: 20, u: "g" },
+          { n: { en: "Cognac", fr: "Cognac", zh: "干邑白蘭地" }, q: 30, u: "ml" },
+          { n: { en: "Button mushrooms, quartered", fr: "Champignons de Paris, en quartiers", zh: "蘑菇，切四瓣" }, q: 100, u: "g" }
+        ]},
+        { label: { en: "Broth", fr: "Bouillon", zh: "高湯" }, items: [
+          { n: { en: "Hot water", fr: "Eau chaude", zh: "熱水" }, q: 150, u: "ml" },
+          { n: { en: "Chicken stock cube", fr: "Bouillon cube de poulet", zh: "雞湯塊" }, q: 0.5, u: "pc" },
+          { n: { en: "Dried morels (optional)", fr: "Morilles séchées (facultatif)", zh: "乾羊肚菌（可省略）" }, q: { txt: { en: "a few (~5 g)", fr: "quelques-unes (~5 g)", zh: "幾朵（約 5 克）" } } }
+        ]},
+        { label: { en: "Beer and spices", fr: "Bière et épices", zh: "啤酒與香料" }, items: [
+          { n: { en: "Belgian abbey blonde beer (not an IPA)", fr: "Bière blonde d’abbaye belge (pas d’IPA)", zh: "比利時修道院金色啤酒（不要 IPA）" }, q: 330, u: "ml" },
+          { n: { en: "Juniper berries", fr: "Baies de genièvre", zh: "杜松子" }, q: 0.5, u: "tsp" },
+          { n: { en: "Whole cloves", fr: "Clous de girofle", zh: "丁香" }, q: 2, u: "pc" },
+          { n: { en: "Bay leaf", fr: "Feuille de laurier", zh: "月桂葉" }, q: 1, u: "leaf" },
+          { n: { en: "Thyme", fr: "Thym", zh: "百里香" }, q: { txt: { en: "1–2 sprigs", fr: "1–2 brins", zh: "1–2 支" } } },
+          { n: { en: "Demerara sugar (cassonade)", fr: "Cassonade", zh: "二砂糖（紅糖）" }, q: 1, u: "tbsp" }
+        ]},
+        { label: { en: "Finish & to serve", fr: "Finition et accompagnement", zh: "收尾與主食" }, items: [
+          { n: { en: "Whole liquid cream", fr: "Crème liquide entière", zh: "動物性鮮奶油" }, q: 60, u: "ml" },
+          { n: { en: "Flat parsley, chopped", fr: "Persil plat, haché", zh: "平葉巴西里，切碎" }, q: 1, u: "tbsp" },
+          { n: { en: "Cooked rice (Japanese short-grain)", fr: "Riz cuit (riz japonais)", zh: "白飯（日本米）" }, q: 2, u: "serv" }
+        ]}
+      ],
+      steps: [
+        { t: { en: "Soak the morels in the broth", fr: "Faire tremper les morilles dans le bouillon", zh: "用高湯泡羊肚菌" },
+          d: { en: "Step zero: start here. Dissolve the stock cube in the hot water and drop in the morels. Leave 30 minutes. Lift the morels out, squeeze them gently, and pour the broth through a coffee filter or paper towel to catch the sand. Keep both. No morels: just dissolve the cube.",
+               fr: "Étape zéro : commencer par là. Dissoudre le bouillon cube dans l’eau chaude et y mettre les morilles. Laisser 30 minutes. Sortir les morilles, les presser doucement, et filtrer le bouillon dans un filtre à café ou un essuie-tout pour retenir le sable. Garder les deux. Sans morilles : dissoudre simplement le cube.",
+               zh: "第零步：最先做。雞湯塊溶在熱水裡，放入羊肚菌泡 30 分鐘。撈出羊肚菌輕輕擠乾，高湯用咖啡濾紙或廚房紙巾過濾掉沙子。兩樣都留著。不用羊肚菌的話，只要把湯塊溶開就好。" } },
+        { t: { en: "Wash & blanch the chicken, then dry it", fr: "Laver et blanchir le poulet, puis le sécher", zh: "洗雞汆燙，再擦乾" },
+          d: { en: "The classic prep for any meat: wash the thighs, dip them briefly into boiling water, rinse them clean again. Then pat them completely dry with paper towels: wet skin will not brown.",
+               fr: "La préparation classique pour toute viande : lavez les hauts de cuisse, plongez-les brièvement dans l’eau bouillante, rincez-les à nouveau. Puis séchez-les complètement avec de l’essuie-tout : une peau mouillée ne dore pas.",
+               zh: "處理肉類的經典步驟：雞腿排洗淨，滾水略燙，再沖洗乾淨。接著用廚房紙巾完全擦乾：皮濕濕的煎不上色。" } },
+        { t: { en: "Prepare", fr: "Préparer", zh: "備料" },
+          d: { en: "Season the chicken with salt and pepper and dust it with half the flour. Slice the onion, quarter the mushrooms. Set aside half of the lardons and half of the mushrooms for the end.",
+               fr: "Saler et poivrer le poulet et le fariner avec la moitié de la farine. Émincer l’oignon, couper les champignons en quartiers. Garder de côté la moitié des lardons et la moitié des champignons pour la fin.",
+               zh: "雞肉撒鹽和胡椒，裹上一半的麵粉。洋蔥切絲，蘑菇切四瓣。培根丁和蘑菇各留一半最後用。" } },
+        { t: { en: "Sear the chicken in the bacon fat", fr: "Saisir le poulet dans le gras des lardons", zh: "用培根油煎雞肉" },
+          d: { en: "In a heavy pot (cast iron or stainless steel, never non-stick) over medium heat, cook the first half of the lardons until they release their fat, then lift them out. Sear the chicken in that fat, skin side first, until golden brown, about 4 minutes per side; add the lard or oil only if the fat runs out. The skin sticks to the bottom: let it, that brown crust is what the cognac lifts into the sauce. Move the chicken to a plate and pour off only the excess fat, not the crust. <strong>Critical:</strong> don’t crowd the pot, or the pieces steam instead of browning.",
+               fr: "Dans une cocotte lourde (fonte ou inox, jamais antiadhésive) à feu moyen, faire revenir la première moitié des lardons jusqu’à ce qu’ils rendent leur gras, puis les sortir. Saisir le poulet dans ce gras, côté peau d’abord, jusqu’à ce qu’il soit bien doré, environ 4 minutes par face ; ajouter le saindoux ou l’huile seulement si le gras manque. La peau accroche au fond : laisser faire, ces sucs sont ce que le cognac décolle dans la sauce. Réserver le poulet sur une assiette et retirer seulement l’excès de gras, pas les sucs. <strong>Crucial :</strong> ne pas surcharger la cocotte, sinon les morceaux cuisent à la vapeur au lieu de dorer.",
+               zh: "厚重的鍋（鑄鐵或不鏽鋼，不要用不沾鍋）開中火，先把一半的培根丁炒到出油，撈出備用。用這層培根油煎雞肉，皮朝下先煎，每面約 4 分鐘煎到金黃；油不夠才加豬油或植物油。雞皮會黏鍋：沒關係，這層焦香就是干邑洗進醬汁裡的味道。雞肉夾到盤子上，只倒掉多餘的油，不要刮掉鍋底的焦香。<strong>關鍵：</strong>不要一次放太多，擠在一起會變成蒸的、煎不上色。" } },
+        { t: { en: "Onion, cognac, broth", fr: "Oignon, cognac, bouillon", zh: "洋蔥、干邑、高湯" },
+          d: { en: "Melt the butter in the pot and cook the onion until soft, about 5 minutes. Pour in the cognac and scrape the bottom to lift the browned bits. Put the lardons back in with the first half of the mushrooms and cook a few minutes. Then pour in the filtered broth and the morels.",
+               fr: "Faire fondre le beurre dans la cocotte et faire revenir l’oignon jusqu’à ce qu’il soit tendre, environ 5 minutes. Verser le cognac et gratter le fond pour décoller les sucs. Remettre les lardons avec la première moitié des champignons et cuire quelques minutes. Puis verser le bouillon filtré et les morilles.",
+               zh: "鍋裡放奶油融化，炒洋蔥到軟，約 5 分鐘。倒入干邑，刮起鍋底的焦香。把培根丁放回鍋裡，加入一半的蘑菇炒幾分鐘。再倒入過濾好的高湯和羊肚菌。" } },
+        { t: { en: "Beer, spices, braise", fr: "Bière, épices, mijotage", zh: "加啤酒和香料，燉煮" },
+          d: { en: "Put the chicken back in, season lightly and dust with the rest of the flour. Pour in the beer and stir gently. When the foam settles, add the juniper, cloves, bay leaf, thyme and sugar. Cover and cook in the oven at 160 °C for 45 minutes, until the chicken is tender (or covered on the lowest heat of the stove, stirring now and then).",
+               fr: "Remettre le poulet, saler et poivrer légèrement et saupoudrer avec le reste de la farine. Verser la bière et remuer doucement. Quand la mousse retombe, ajouter le genièvre, les clous de girofle, le laurier, le thym et le sucre. Couvrir et cuire au four à 160 °C pendant 45 minutes, jusqu’à ce que le poulet soit tendre (ou couvert sur le feu le plus doux, en remuant de temps en temps).",
+               zh: "雞肉放回鍋裡，稍微調味，撒上剩下的麵粉。倒入啤酒輕輕拌勻。等泡沫消下去，加入杜松子、丁香、月桂葉、百里香和糖。蓋上鍋蓋，放進烤箱 160 °C 烤 45 分鐘，到雞肉軟嫩（或蓋著鍋蓋在爐上用最小火燉，偶爾攪一下）。" } },
+        { t: { en: "Reduce the sauce with the cream", fr: "Réduire la sauce avec la crème", zh: "加鮮奶油收汁" },
+          d: { en: "Lift the chicken onto an oven tray. Fish out the bay leaf and cloves if you can. Put the pot on high heat, stir in the cream and boil until the sauce coats a spoon, about 5–10 minutes.",
+               fr: "Sortir le poulet sur une plaque du four. Retirer le laurier et les clous de girofle si on les trouve. Mettre la cocotte à feu vif, ajouter la crème et faire bouillir jusqu’à ce que la sauce nappe la cuillère, environ 5 à 10 minutes.",
+               zh: "雞肉夾到烤盤上。能找到的話把月桂葉和丁香撈掉。鍋子開大火，加入鮮奶油，煮到醬汁能裹住湯匙背，約 5–10 分鐘。" } },
+        { t: { en: "Crisp the skin, fry the topping", fr: "Rendre la peau croustillante, poêler la garniture", zh: "烤脆雞皮，煎配料" },
+          d: { en: "While the sauce reduces, put the chicken skin side up under the oven grill, top shelf, for a few minutes until crisp. In a frying pan, cook the second half of the lardons and mushrooms until golden.",
+               fr: "Pendant que la sauce réduit, passer le poulet côté peau sous le gril du four, en haut, quelques minutes jusqu’à ce que la peau soit croustillante. À la poêle, faire dorer la deuxième moitié des lardons et des champignons.",
+               zh: "收汁的同時，雞肉皮朝上放在烤箱最上層，用上火烤幾分鐘到皮脆。另外用平底鍋把留下的培根丁和蘑菇煎到金黃。" } },
+        { t: { en: "Serve", fr: "Servir", zh: "上桌" },
+          d: { en: "Ladle the sauce into a dish, lay the chicken on top, scatter the lardons, mushrooms and parsley. Serve with plain Japanese rice.",
+               fr: "Verser la sauce dans un plat, poser le poulet dessus, parsemer de lardons, de champignons et de persil. Servir avec du riz japonais nature.",
+               zh: "醬汁舀進盤子，雞肉放在上面，撒上培根丁、蘑菇和巴西里碎。配日本米白飯。" } }
+      ],
+      tip: { en: "Beer: a Belgian abbey blonde (Leffe, Grimbergen or Affligem Blonde). Never an IPA: hop bitterness gets stronger as the sauce reduces. The skin matters: its crust gives the sauce much of its taste and body.",
+             fr: "Bière : une blonde d’abbaye belge (Leffe, Grimbergen ou Affligem Blonde). Jamais d’IPA : l’amertume du houblon se renforce quand la sauce réduit. La peau compte : ses sucs donnent beaucoup de goût et de corps à la sauce.",
+             zh: "啤酒：比利時修道院金色啤酒（Leffe、Grimbergen 或 Affligem Blonde）。不要用 IPA：醬汁收汁時啤酒花的苦味會變得更重。雞皮很重要：鍋底那層焦香給醬汁很多味道和濃稠度。" }
+    },
+    {
       id: "noodles", def: 1,
       name: { en: "Stir-Fried Glass Noodles with Pork Belly", fr: "Vermicelles sautés à la poitrine de porc", zh: "五花肉炒冬粉" },
       short: { en: "Noodles", fr: "Vermicelles", zh: "冬粉" },
@@ -559,6 +641,80 @@
              zh: "請用原味可樂，不要用零卡：可樂的糖是醬色的一部分。炒糖色時保持極小火。" }
     },
     {
+      // Base batch (~45 dumplings: 300 g flour, 400 g pork) = a dinner for 2. Sources: UpToGo, LTN food,
+      // NTDTV (filling technique), Cookidoo and Red House Spice (wrapper dough), Foodnext (cold-water additions).
+      id: "dumplings", def: 0,
+      name: { en: "Juicy Pork Dumplings", fr: "Raviolis au porc juteux", zh: "爆汁豬肉水餃" },
+      short: { en: "Dumplings", fr: "Raviolis", zh: "水餃" },
+      time: "~2 h 30",
+      note: { en: "Homemade wrappers, a filling that stays juicy — pork & chives or pork & cabbage", fr: "Pâte maison, farce qui reste juteuse — porc et ciboulette chinoise ou porc et chou", zh: "手工水餃皮，咬下去會爆汁——韭菜豬肉或高麗菜豬肉" },
+      groups: [
+        { label: { en: "Wrappers", fr: "Pâte", zh: "水餃皮" }, items: [
+          { n: { en: "All-purpose flour (medium gluten)", fr: "Farine T55 (gluten moyen)", zh: "中筋麵粉" }, q: 300, u: "g" },
+          { n: { en: "Water, room temperature", fr: "Eau à température ambiante", zh: "常溫水" }, q: 150, u: "ml" },
+          { n: { en: "Salt", fr: "Sel", zh: "鹽" }, q: 0.5, u: "tsp" }
+        ]},
+        { label: { en: "Pork base (both fillings)", fr: "Base porc (les deux farces)", zh: "豬肉餡底（兩種口味共用）" }, items: [
+          { n: { en: "Ground pork, 30 % fat (shoulder + belly)", fr: "Porc haché, 30 % de gras (échine + poitrine)", zh: "豬絞肉（肥3瘦7，梅花＋五花）" }, q: 400, u: "g" },
+          { n: { en: "Salt", fr: "Sel", zh: "鹽" }, q: 1, u: "tsp" },
+          { n: { en: "Light soy sauce", fr: "Sauce soja claire", zh: "醬油" }, q: 1, u: "tbsp" },
+          { n: { en: "Rice wine", fr: "Vin de riz", zh: "米酒" }, q: 1, u: "tbsp" },
+          { n: { en: "White pepper", fr: "Poivre blanc", zh: "白胡椒粉" }, q: 0.5, u: "tsp" },
+          { n: { en: "Sugar", fr: "Sucre", zh: "糖" }, q: 0.5, u: "tsp" },
+          { n: { en: "Water for the ginger-scallion water", fr: "Eau pour l’eau gingembre-ciboule", zh: "蔥薑水用的水" }, q: [160, 200], u: "ml" },
+          { n: { en: "Ginger, sliced", fr: "Gingembre, en tranches", zh: "薑片" }, q: 20, u: "g" },
+          { n: { en: "Scallions", fr: "Ciboule", zh: "蔥" }, q: 2, u: "stalk" },
+          { n: { en: "Sesame oil", fr: "Huile de sésame", zh: "香油" }, q: 1, u: "tbsp" },
+          { n: { en: "Neutral oil", fr: "Huile neutre", zh: "沙拉油" }, q: 1, u: "tbsp" }
+        ]},
+        { label: { en: "Chives version", fr: "Version ciboulette chinoise", zh: "韭菜口味" }, items: [
+          { n: { en: "Chinese chives", fr: "Ciboulette chinoise", zh: "韭菜" }, q: 150, u: "g" },
+          { n: { en: "Neutral oil, to coat the chives", fr: "Huile neutre, pour enrober la ciboulette", zh: "拌韭菜用的沙拉油" }, q: 1, u: "tbsp" }
+        ]},
+        { label: { en: "Or cabbage version", fr: "Ou version chou", zh: "或高麗菜口味" }, items: [
+          { n: { en: "Cabbage", fr: "Chou pointu ou blanc", zh: "高麗菜" }, q: 300, u: "g" },
+          { n: { en: "Salt, to draw out the water", fr: "Sel, pour faire dégorger", zh: "抓鹽出水用的鹽" }, q: 0.5, u: "tsp" }
+        ]}
+      ],
+      steps: [
+        { t: { en: "Make the dough first", fr: "Faire la pâte en premier", zh: "先揉麵糰" },
+          d: { en: "Step zero: the rest takes the longest, so start here. Mix flour and salt. Pour in the water a little at a time, stirring with chopsticks, then knead into a rough ball. Cover 10 minutes, then knead 3 minutes until smooth. Cover and rest at least 1 hour. Too sticky: a little flour. Too dry to come together: a few drops of water.",
+               fr: "Étape zéro : c’est le repos qui prend le plus de temps, donc commencer par là. Mélanger farine et sel. Verser l’eau petit à petit en remuant avec des baguettes, puis pétrir en boule grossière. Couvrir 10 minutes, puis pétrir 3 minutes jusqu’à ce que ce soit lisse. Couvrir et laisser reposer au moins 1 heure. Trop collante : un peu de farine. Trop sèche pour se lier : quelques gouttes d’eau.",
+               zh: "第零步：醒麵最花時間，所以最先做。麵粉加鹽拌勻，水分次倒入，用筷子攪成棉絮狀，再揉成粗糙的麵糰。蓋起來鬆弛 10 分鐘，再揉 3 分鐘到光滑。蓋好，至少醒 1 小時。太黏就加一點麵粉，太乾揉不成團就加幾滴水。" } },
+        { t: { en: "Make the ginger-scallion water", fr: "Préparer l’eau gingembre-ciboule", zh: "做蔥薑水" },
+          d: { en: "Crush the ginger slices and the scallion whites into the water. Leave 15 minutes, then strain. Keep the scallion greens, chopped, for later.",
+               fr: "Écraser les tranches de gingembre et le blanc de la ciboule dans l’eau. Laisser 15 minutes, puis filtrer. Garder le vert de la ciboule, haché, pour plus tard.",
+               zh: "薑片和蔥白在水裡抓捏出味，泡 15 分鐘後濾掉渣。蔥綠切成蔥花，留著最後用。" } },
+        { t: { en: "Season the pork", fr: "Assaisonner le porc", zh: "絞肉調味" },
+          d: { en: "Put the pork in a large bowl with the salt. Stir hard in one direction until it turns sticky and stringy: the sticky paste is what holds the water later. Add soy sauce, rice wine, white pepper and sugar, and keep stirring the same way.",
+               fr: "Mettre le porc dans un grand saladier avec le sel. Remuer fort dans un seul sens jusqu’à ce qu’il devienne collant et filant : c’est cette pâte collante qui retiendra l’eau ensuite. Ajouter sauce soja, vin de riz, poivre blanc et sucre, et continuer à remuer dans le même sens.",
+               zh: "絞肉放進大碗，加鹽，朝同一個方向用力攪拌到出現黏性、會牽絲：有黏性才吃得住水。加入醬油、米酒、白胡椒粉和糖，繼續朝同一個方向攪拌。" } },
+        { t: { en: "Beat in the water: the juice", fr: "Incorporer l’eau : le jus", zh: "打水：湯汁的來源" },
+          d: { en: "Add the ginger-scallion water in 3 parts. After each part, stir fast in the same direction until the meat has drunk it all and looks sticky again. If the meat stops absorbing, stop adding. <strong>Critical:</strong> never pour it all at once and never switch direction, or the filling turns to soup and leaks.",
+               fr: "Ajouter l’eau gingembre-ciboule en 3 fois. Après chaque ajout, remuer vite dans le même sens jusqu’à ce que la viande ait tout bu et redevienne collante. Si la viande n’absorbe plus, arrêter d’ajouter. <strong>Crucial :</strong> jamais tout d’un coup et jamais changer de sens, sinon la farce devient une soupe et fuit.",
+               zh: "蔥薑水分 3 次加入。每加一次，就朝同一個方向快速攪拌，直到肉把水完全吃進去、又變得有黏性。肉吃不進去了就不要再加。<strong>關鍵：</strong>不能一次倒進去，也不能換方向攪，不然餡會變成湯，一包就漏。" } },
+        { t: { en: "Seal with oil, then the vegetable", fr: "Sceller à l’huile, puis le légume", zh: "封油，再加菜" },
+          d: { en: "Stir the sesame oil and neutral oil into the meat: oil seals the water in. <strong>Chives:</strong> wash and dry them completely, cut into 1 cm pieces, toss with their oil, and add them with the scallion greens only when you are ready to wrap; no salt on the chives, or they weep. <strong>Cabbage:</strong> chop finely, sprinkle the salt in a few goes, leave 3 minutes, then squeeze handfuls very hard until almost no water drips; mix it in with the scallion greens.",
+               fr: "Incorporer l’huile de sésame et l’huile neutre à la viande : l’huile enferme l’eau. <strong>Ciboulette :</strong> la laver et la sécher complètement, la couper en tronçons de 1 cm, l’enrober de son huile, et ne l’ajouter avec le vert de la ciboule qu’au moment de former les raviolis ; pas de sel dessus, sinon elle rend de l’eau. <strong>Chou :</strong> le hacher finement, saupoudrer le sel en plusieurs fois, laisser 3 minutes, puis presser par poignées très fort jusqu’à ce qu’il ne goutte presque plus ; l’ajouter avec le vert de la ciboule.",
+               zh: "香油和沙拉油先拌進肉餡：油把水分封住。<strong>韭菜：</strong>洗淨後完全瀝乾，切 1 公分小段，先拌上油，要開始包的時候才和蔥花一起加進去；韭菜不要加鹽，不然會出水。<strong>高麗菜：</strong>切碎，鹽分幾次撒，靜置 3 分鐘，再一把一把用力擠到幾乎不滴水，和蔥花一起拌進肉餡。" } },
+        { t: { en: "Roll the wrappers", fr: "Étaler les disques de pâte", zh: "擀水餃皮" },
+          d: { en: "Roll the dough into a log and cut pieces of about 10 g. Flatten each one and roll it into a disc about 8 cm wide, thin at the edge and thicker in the middle: the centre carries the juice. Keep the rest of the dough covered.",
+               fr: "Rouler la pâte en boudin et couper des morceaux d’environ 10 g. Aplatir chaque morceau et l’étaler en disque d’environ 8 cm, fin sur le bord et plus épais au centre : c’est le centre qui porte le jus. Garder le reste de la pâte couvert.",
+               zh: "麵糰搓成長條，切成每個約 10 克的劑子。壓扁後擀成直徑約 8 公分的圓皮，邊緣薄、中間厚：中間厚才撐得住湯汁。其他的麵糰要蓋好。" } },
+        { t: { en: "Fill and seal", fr: "Garnir et fermer", zh: "包餡封口" },
+          d: { en: "Put a heaped teaspoon of filling in the centre, about 15 g. Fold in half, press the top firmly, then pleat or press the sides closed. Lay them on a floured tray, not touching. <strong>Critical:</strong> keep the edge clean and dry, don’t overfill, and press hard all along: one gap and the juice escapes in the pot.",
+               fr: "Déposer une cuillère à café bombée de farce au centre, environ 15 g. Plier en deux, pincer fermement le sommet, puis plisser ou presser les côtés pour fermer. Les poser sur un plateau fariné, sans qu’ils se touchent. <strong>Crucial :</strong> garder le bord propre et sec, ne pas trop remplir, et presser fort sur toute la longueur : une seule ouverture et le jus s’échappe dans la casserole.",
+               zh: "放一小匙堆起來的餡，約 15 克，放在正中間。對折，把頂端捏緊，兩邊再打摺或壓緊。放在撒了麵粉的盤子上，不要互相碰到。<strong>關鍵：</strong>封口要保持乾淨乾燥，餡不要放太多，整條封口都要用力捏緊：只要有一個縫，湯汁就會在鍋裡流光。" } },
+        { t: { en: "Boil with 3 splashes of cold water", fr: "Cuire avec 3 ajouts d’eau froide", zh: "下鍋，點 3 次冷水" },
+          d: { en: "Bring a large pot of water to a rolling boil. Slide the dumplings in and push the water gently with a spoon so they don’t stick. Each time it returns to the boil, add a cup of cold water: 3 times. The cold water calms the boil, so the wrapper firms up without bursting. They are done when they float and look puffy.",
+               fr: "Porter une grande casserole d’eau à gros bouillons. Glisser les raviolis et remuer doucement l’eau avec une cuillère pour qu’ils ne collent pas. À chaque reprise de l’ébullition, ajouter un bol d’eau froide : 3 fois. L’eau froide calme l’ébullition, la pâte se raffermit sans éclater. Ils sont cuits quand ils flottent et paraissent gonflés.",
+               zh: "一大鍋水煮到大滾，水餃下鍋，用湯勺輕推鍋底的水，避免黏鍋。每次水再滾起來，就加一碗冷水，共 3 次。冷水讓滾水降溫，水餃皮不會破。水餃浮起來、鼓鼓的就熟了。" } }
+      ],
+      tip: { en: "This base makes about 45 dumplings. Freezing: freeze on the tray, not touching, then bag them; cook from frozen the same way.",
+             fr: "Cette base donne environ 45 raviolis. Congélation : congeler sur le plateau sans qu’ils se touchent, puis les mettre en sachet ; cuire encore congelés de la même façon.",
+             zh: "這個份量約 45 顆。冷凍：先在盤子上分開冷凍定型，再裝袋；要吃時不用退冰，直接用一樣的方法煮。" }
+    },
+    {
       id: "soup", def: 2,
       name: { en: "Braised Beef Noodle Soup", fr: "Soupe de nouilles au bœuf braisé", zh: "紅燒牛肉麵" },
       short: { en: "Beef soup", fr: "Soupe bœuf", zh: "牛肉麵" },
@@ -679,6 +835,59 @@
       tip: { en: "Plan ahead: if you cook this for two nights, save half and add that night’s broccoli freshly blanched when reheating.",
              fr: "À prévoir : si vous le cuisinez pour deux soirs, gardez-en la moitié et ajoutez le brocoli fraîchement blanchi au moment de réchauffer.",
              zh: "若一次煮兩晚份：先留一半，回鍋時再拌入現燙的綠花椰菜。" }
+    },
+    {
+      // Base batch = 240 ml liquid (dessert for 2; 240/120 keeps the 2:1 ratio through the 10 ml rounding). Ratio from Hiroko Liston's tapioca mochi (pan only):
+      // liquid = 2 x tapioca, sugar = 1/2 x tapioca, by volume. Fruit notes from home tests.
+      id: "mochi", def: 0,
+      name: { en: "Fruit Tapioca Mochi", fr: "Mochis de tapioca aux fruits", zh: "水果樹薯粉麻糬" },
+      short: { en: "Mochi", fr: "Mochis", zh: "麻糬" },
+      time: "~40 min",
+      note: { en: "Chewy dessert from any fruit juice, purée or water — cooked in the pan only", fr: "Dessert élastique avec n’importe quel jus, purée de fruit ou eau — cuit à la poêle uniquement", zh: "Q彈甜點，任何果汁、果泥或白開水都可以——只用平底鍋煮" },
+      groups: [
+        { label: { en: "Dough (measure by volume)", fr: "Pâte (mesurer en volume)", zh: "麻糬麵糊（以容量計）" }, items: [
+          { n: { en: "Fruit juice, fruit purée or water", fr: "Jus de fruit, purée de fruit ou eau", zh: "果汁、果泥或白開水" }, q: 240, u: "ml" },
+          { n: { en: "Tapioca starch: exactly half the liquid’s volume", fr: "Fécule de tapioca : exactement la moitié du volume de liquide", zh: "樹薯粉：剛好是液體容量的一半" }, q: 120, u: "ml" },
+          { n: { en: "White sugar (less for sweet fruit)", fr: "Sucre blanc (moins pour un fruit sucré)", zh: "細砂糖（水果甜就少放）" }, q: [30, 60], u: "ml" },
+          { n: { en: "Salt (optional)", fr: "Sel (facultatif)", zh: "鹽（可省略）" }, q: { txt: { en: "1 pinch", fr: "1 pincée", zh: "1 小撮" } } }
+        ]},
+        { label: { en: "Coating", fr: "Enrobage", zh: "手粉" }, items: [
+          { n: { en: "Potato starch, lightly toasted", fr: "Fécule de pomme de terre, légèrement torréfiée", zh: "馬鈴薯澱粉（小火炒熟）" }, q: 3, u: "tbsp" }
+        ]}
+      ],
+      steps: [
+        { t: { en: "Toast the coating starch", fr: "Torréfier la fécule d’enrobage", zh: "先炒手粉" },
+          d: { en: "Do this first: it must be cold before the dough is ready. Dry non-stick pan, low heat, no oil. Stir without stopping for a few minutes, until the powder runs freely and smells lightly toasted. Keep it white. Pour onto a plate and let it cool completely.",
+               fr: "À faire en premier : elle doit être froide quand la pâte est prête. Poêle antiadhésive sèche, feu doux, sans huile. Remuer sans arrêt quelques minutes, jusqu’à ce que la poudre coule librement et sente légèrement le grillé. Elle doit rester blanche. Verser dans une assiette et laisser refroidir complètement.",
+               zh: "第一步就做，麵糊煮好時手粉要已經涼了。不沾鍋乾鍋、小火、不放油。不停翻炒幾分鐘，炒到粉末鬆散、有一點烤香味，但要保持白色。倒在盤子上完全放涼。" } },
+        { t: { en: "Boil the fruit liquid", fr: "Faire bouillir le liquide aux fruits", zh: "果汁先煮滾" },
+          d: { en: "Fresh juice or purée: bring to the boil and let it bubble 2–3 minutes, then cool to lukewarm. Water or bottled juice: skip this step. <strong>Critical:</strong> some fresh fruits (mango for sure) contain an enzyme that cuts starch; skip the boil and the mochi can turn liquid inside.",
+               fr: "Jus ou purée frais : porter à ébullition et laisser bouillir 2 à 3 minutes, puis laisser tiédir. Eau ou jus en bouteille : sauter cette étape. <strong>Crucial :</strong> certains fruits frais (la mangue, c’est sûr) contiennent une enzyme qui coupe l’amidon ; sans ébullition, le mochi peut devenir liquide à l’intérieur.",
+               zh: "新鮮果汁或果泥：煮滾後再滾 2–3 分鐘，放到微溫。白開水或市售瓶裝果汁可以跳過。<strong>關鍵：</strong>有些新鮮水果（芒果確定有）含有會分解澱粉的酵素，不先煮滾，麻糬中間可能變成水水的。" } },
+        { t: { en: "Mix the dry ingredients", fr: "Mélanger les ingrédients secs", zh: "混合乾料" },
+          d: { en: "Whisk the tapioca starch, sugar and salt together in a bowl. Use 100 % tapioca: corn starch sets brittle, potato starch thins out with long heating.",
+               fr: "Fouetter ensemble la fécule de tapioca, le sucre et le sel dans un bol. 100 % tapioca : la fécule de maïs donne un gel cassant, celle de pomme de terre se fluidifie si on chauffe longtemps.",
+               zh: "把樹薯粉、糖和鹽放進碗裡攪拌均勻。只用樹薯粉：玉米澱粉會變得硬又脆，馬鈴薯澱粉加熱太久會變稀。" } },
+        { t: { en: "Add the liquid and sieve", fr: "Ajouter le liquide et passer au tamis", zh: "加入液體，過篩" },
+          d: { en: "Pour in the lukewarm liquid, whisk smooth, then pass through a sieve into the pan to remove any lumps. <strong>Critical:</strong> liquid = exactly 2 × the tapioca, by volume. Too much liquid and it never sets.",
+               fr: "Verser le liquide tiède, fouetter jusqu’à ce que ce soit lisse, puis passer au tamis directement dans la poêle pour enlever les grumeaux. <strong>Crucial :</strong> liquide = exactement 2 × le tapioca, en volume. Trop de liquide et ça ne prend jamais.",
+               zh: "倒入微溫的液體攪拌至滑順，再用篩網過篩倒入鍋中，去掉結塊。<strong>關鍵：</strong>液體剛好是樹薯粉的 2 倍（容量）。水太多就不會成型。" } },
+        { t: { en: "Cook in the pan, stirring all the time", fr: "Cuire à la poêle en remuant sans arrêt", zh: "平底鍋不停攪拌煮熟" },
+          d: { en: "Non-stick pan, medium-low heat, silicone spatula. It thickens, turns lumpy, then comes together into one elastic mass. Keep folding until it is translucent everywhere and leaves the pan, then 1 minute more. Opaque purée (banana): cook until glossy with no white, floury streaks. <strong>Critical:</strong> never stop stirring and don’t stop early: white streaks stay raw.",
+               fr: "Poêle antiadhésive, feu moyen-doux, spatule en silicone. Ça épaissit, ça fait des grumeaux, puis ça se rassemble en une seule masse élastique. Continuer à replier jusqu’à ce que ce soit translucide partout et que ça se décolle de la poêle, puis 1 minute de plus. Purée opaque (banane) : cuire jusqu’à ce que ce soit brillant, sans traînées blanches farineuses. <strong>Crucial :</strong> ne jamais arrêter de remuer et ne pas s’arrêter trop tôt : les traînées blanches restent crues.",
+               zh: "不沾鍋、中小火、用矽膠刮刀。麵糊會先變稠、結塊，再集合成一整團有彈性的麵糰。持續翻拌到整體半透明、會離鍋，再多煮 1 分鐘。不透明的果泥（香蕉）就煮到有光澤、沒有白色生粉為止。<strong>關鍵：</strong>不能停手，也不能太早關火：留著白色生粉的地方吃起來會生生的。" } },
+        { t: { en: "Turn out and cool", fr: "Démouler et laisser refroidir", zh: "倒出放涼" },
+          d: { en: "Tip the dough onto a tray dusted with the toasted starch, dust the top, and flatten it with a dusted spatula. Let it cool at room temperature. <strong>Critical:</strong> no steamer (long slow heating breaks the dough) and no fridge (cold hardens the starch).",
+               fr: "Verser la pâte sur un plateau saupoudré de fécule torréfiée, saupoudrer le dessus et aplatir avec une spatule farinée. Laisser refroidir à température ambiante. <strong>Crucial :</strong> pas de cuisson vapeur (une chauffe longue et lente casse la pâte) et pas de frigo (le froid durcit l’amidon).",
+               zh: "把麵糰倒在撒了手粉的盤子上，表面也撒粉，用沾粉的刮刀壓平，放在室溫放涼。<strong>關鍵：</strong>不要用電鍋蒸（加熱太久太慢會毀掉麵糰），也不要冰（冷藏會讓澱粉變硬）。" } },
+        { t: { en: "Cut and coat", fr: "Couper et enrober", zh: "切塊裹粉" },
+          d: { en: "Cut into bite-size pieces with a dusted knife or scissors. Roll each piece in the toasted starch and shake off the excess. Best the same day; freeze leftovers and thaw at room temperature.",
+               fr: "Couper en bouchées avec un couteau ou des ciseaux farinés. Rouler chaque morceau dans la fécule torréfiée et secouer l’excédent. Meilleur le jour même ; congeler les restes et décongeler à température ambiante.",
+               zh: "用沾了手粉的刀或剪刀切成一口大小，每塊都裹上手粉，再抖掉多餘的粉。當天吃最好；吃不完冷凍，要吃時室溫退冰。" } }
+      ],
+      tip: { en: "Which fruit: banana works perfectly (mash finely, less sugar); passion fruit works (very tart: half juice, half water); mango needs the boil and no steamer; red dragon fruit came out floury and crumbly (use less fruit if you retry); apple not tried yet.",
+             fr: "Quel fruit : la banane marche parfaitement (écraser finement, moins de sucre) ; le fruit de la passion marche (très acide : moitié jus, moitié eau) ; la mangue demande l’ébullition et pas de vapeur ; le fruit du dragon rouge est sorti farineux et cassant (moins de fruit si on réessaie) ; la pomme n’est pas encore essayée.",
+             zh: "用哪種水果：香蕉很成功（壓成細泥，少放糖）；百香果可以（很酸：一半果汁、一半水）；芒果要先煮滾、不要蒸；紅肉火龍果會粉粉的、一碰就散（再試就少放果肉）；蘋果還沒試過。" }
     }
   ];
 

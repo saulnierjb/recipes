@@ -1,0 +1,4 @@
+# Public repo: project notes and local settings stay on this machine.
+CLAUDE.md
+.claude/settings.local.json
+.DS_Store

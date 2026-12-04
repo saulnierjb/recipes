@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly Recipe Book</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #2b2b2b; font-size: 10.5pt; line-height: 1.5;
+  }
+  /* Screen preview only — in print the @page A4 margins do this job */
+  @media screen {
+    html { background: #efece5; }
+    body {
+      max-width: 720px; margin: 0 auto;
+      padding: 32px 36px 40px;
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+    }
+    .page { padding-bottom: 28px; border-bottom: 1px solid #e0dbd2; margin-bottom: 28px; }
+    .page:last-child { border-bottom: none; margin-bottom: 0; }
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- Cover / menu page ---------- */
+  .cover { text-align: center; padding-top: 60px; }
+  .cover h1 {
+    font-family: Georgia, "Times New Roman", serif; font-size: 34pt; font-weight: normal;
+    letter-spacing: 1px;
+  }
+  .cover .rule { width: 70px; height: 3px; background: #8a6d3b; margin: 18px auto 10px; }
+  .cover .sub { text-transform: uppercase; letter-spacing: 3px; color: #8a6d3b; font-size: 10pt; margin-bottom: 46px; }
+  .menu-table { width: 78%; margin: 0 auto; border-collapse: collapse; text-align: left; }
+  .menu-table td { padding: 10px 14px; border-bottom: 1px solid #e6e0d6; }
+  .menu-table .day {
+    font-size: 9pt; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #8a6d3b; font-weight: 600; width: 80px; white-space: nowrap;
+  }
+  .menu-table .dish { font-family: Georgia, serif; font-size: 13pt; }
+  .menu-table .pg { color: #999; font-size: 9pt; text-align: right; }
+  .cover .tip {
+    margin: 46px auto 0; width: 70%; background: #f4efe6; border-radius: 8px;
+    padding: 14px 18px; font-size: 9.5pt; text-align: left;
+  }
+
+  /* ---------- Recipe pages ---------- */
+  .r-head { border-bottom: 3px solid #2b2b2b; padding-bottom: 12px; margin-bottom: 16px; }
+  .day-badge {
+    display: inline-block; background: #8a6d3b; color: #fff; border-radius: 999px;
+    font-size: 8.5pt; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 12px; margin-bottom: 8px;
+  }
+  h2.r-title { font-family: Georgia, serif; font-size: 22pt; font-weight: normal; }
+  .r-meta { color: #777; font-size: 9.5pt; margin-top: 5px; }
+  .r-meta span { margin-right: 18px; }
+  .r-meta b { color: #2b2b2b; }
+
+  .r-body { display: flex; gap: 26px; }
+  .ing {
+    flex: 0 0 34%; background: #faf8f4; border: 1px solid #eee5d8;
+    border-radius: 8px; padding: 14px 16px; align-self: flex-start;
+  }
+  .ing h3, .steps h3 {
+    font-family: Georgia, serif; font-size: 12pt; font-weight: normal;
+    border-bottom: 1.5px solid #2b2b2b; padding-bottom: 4px; margin-bottom: 8px;
+  }
+  .ing h4 {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #8a6d3b; margin: 10px 0 3px;
+  }
+  .ing ul { list-style: none; }
+  .ing li { padding: 2.5px 0; border-bottom: 1px dotted #e0dbd2; font-size: 9.5pt; }
+  .ing li:last-child { border-bottom: none; }
+  .ing .q { color: #8a6d3b; font-weight: 600; }
+  .ing .subnote { font-size: 8pt; color: #999; margin-top: 6px; }
+
+  .steps { flex: 1; }
+  .steps ol { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step; position: relative;
+    padding: 0 0 12px 40px; margin-bottom: 2px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #2b2b2b; color: #fff;
+    font-size: 11pt; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps li b { display: block; font-size: 10.5pt; margin-bottom: 1px; }
+  .tipbox {
+    margin-top: 14px; background: #f4efe6; border-left: 4px solid #8a6d3b;
+    border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 9.5pt;
+  }
+  .tipbox b { color: #8a6d3b; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="page cover">
+  <h1>Weekly Recipe Book</h1>
+  <div class="rule"></div>
+  <div class="sub">Nine Dinners &middot; Seven Recipes</div>
+
+  <table class="menu-table">
+    <tr><td class="day">Day 1</td><td class="dish">Chili Chicken &amp; Clam Soup</td><td class="pg">p. 2</td></tr>
+    <tr><td class="day">Day 2</td><td class="dish">No-Fry Braised Fish</td><td class="pg">p. 3</td></tr>
+    <tr><td class="day">Day 3</td><td class="dish">Silky Egg &amp; Shrimp</td><td class="pg">p. 4</td></tr>
+    <tr><td class="day">Day 4</td><td class="dish">Cola Chicken Wings</td><td class="pg">p. 5</td></tr>
+    <tr><td class="day">Day 5</td><td class="dish">Stir-Fried Glass Noodles with Pork Belly</td><td class="pg">p. 6</td></tr>
+    <tr><td class="day">Day 6</td><td class="dish">Braised Beef Noodle Soup</td><td class="pg">p. 7</td></tr>
+    <tr><td class="day">Day 7</td><td class="dish">Japanese Beef Curry</td><td class="pg">p. 8</td></tr>
+    <tr><td class="day">Day 8</td><td class="dish">Braised Beef Noodle Soup <span style="color:#999;font-size:9pt">(leftovers)</span></td><td class="pg">p. 7</td></tr>
+    <tr><td class="day">Day 9</td><td class="dish">Japanese Beef Curry <span style="color:#999;font-size:9pt">(leftovers)</span></td><td class="pg">p. 8</td></tr>
+  </table>
+
+  <div class="tip">
+    <b>Ordered by freshness.</b> Clams the day they are bought, then fish, shrimp, poultry and pork — the beef keeps longest. <b>Cook once, eat twice:</b> the beef noodle soup and the beef curry are each made as one ~4-serving pot on Days 6 and 7, then reheated on Days 8 and 9 — both taste even better the next day.
+  </div>
+</div>
+
+<!-- ================= DAY 1 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Day 1</span>
+    <h2 class="r-title">Chili Chicken &amp; Clam Soup</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>~45 min</b> (+ 1 h clam purge)</span><span>Taiwanese pickled-chili broth with silkie chicken</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>Black-bone (silkie) chicken <span class="q">&frac14; chicken (= 2 legs)</span></li>
+        <li>Fresh clams <span class="q">~250 g</span></li>
+        <li>King oyster mushroom, thick slices <span class="q">1</span></li>
+        <li>Pickled peeled green chilies, with brine <span class="q">&frac14; jar</span></li>
+        <li>Goji berries <span class="q">1 small handful</span></li>
+        <li>Garlic <span class="q">3 cloves</span></li>
+        <li>Sesame oil <span class="q">3–5 drops</span></li>
+        <li>Rice wine <span class="q">3–5 drops</span></li>
+        <li>Water <span class="q">enough to cover</span></li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Purge the clams</b>Soak the clams in salted water for about an hour so they spit out their sand.</li>
+        <li><b>Wash &amp; blanch the chicken</b>The classic prep for any meat: wash the chicken, dip it briefly into boiling water, rinse it clean again and set aside.</li>
+        <li><b>Cook the clams apart</b>Simmer the clams in a small pot of water just until they open, then lift them out and set aside. Let the cooking water settle and pour it off gently, leaving the sand at the bottom — keep this clam broth.</li>
+        <li><b>Saut&eacute; the aromatics</b>In the soup pot, lightly brown the king oyster slices and the garlic in a touch of oil. Add the pickled green chilies with a little of their brine and stir-fry briefly to wake up their aroma.</li>
+        <li><b>Build the soup</b>Pour in the reserved clam broth, add the blanched chicken, then enough water to cover it.</li>
+        <li><b>Season and simmer</b>Add the goji berries, sesame oil and rice wine. Boil for about 15 minutes, then reduce to medium heat and simmer 15 minutes more.</li>
+        <li><b>Finish</b>Slip the clams back in 3–5 minutes before serving, just to reheat them so the meat doesn&rsquo;t fall from the shells. Serve hot.</li>
+      </ol>
+      <div class="tipbox"><b>Taste before salting</b> — the chili brine and the clam broth are already savoury.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAY 2 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Day 2</span>
+    <h2 class="r-title">No-Fry Braised Fish</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>~15 min</b></span><span>Japanese-style braise — no frying, no smoke</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>White fish fillets (grouper or similar) <span class="q">2 (~200 g each)</span></li>
+        <li>Ginger, in fine strips <span class="q">1 knob</span></li>
+        <li>Soy sauce <span class="q">4 tbsp</span></li>
+        <li>Rice vinegar (white or black) <span class="q">1 tbsp</span></li>
+        <li>Water <span class="q">400 ml</span></li>
+        <li>Cooking oil <span class="q">1 tbsp</span></li>
+        <li>Cooked rice <span class="q">2 servings</span></li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Prep the fish</b>Thaw the fillets if frozen, rinse and pat them dry, then score the flesh with a few diagonal cuts so the sauce can penetrate.</li>
+        <li><b>Mix the braising sauce</b>Mix the soy sauce with the water — taste and adjust the saltiness — then stir in the vinegar (white or black both work).</li>
+        <li><b>Warm the ginger</b>Heat the oil over low heat and gently warm the ginger strips without letting them brown.</li>
+        <li><b>Boil the sauce</b>Pour the sauce mixture into the pan and bring it to a boil.</li>
+        <li><b>Braise</b>Lay the fillets in the pan, cover, and cook over medium-low heat for 4 minutes.</li>
+        <li><b>Flip and finish</b>Flip the fish gently, cover again and cook 4 more minutes. Serve over rice with the ginger and a spoonful of broth.</li>
+      </ol>
+      <div class="tipbox"><b>No-fry method:</b> the skin stays intact, the flesh stays tender, and the kitchen stays smoke-free. The vinegar also tames any fishiness.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAY 3 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Day 3</span>
+    <h2 class="r-title">Silky Egg &amp; Shrimp</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>~15 min</b></span><span>Milk instead of cornstarch for extra-silky eggs</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>Shrimp, peeled &amp; deveined <span class="q">~250 g</span></li>
+        <li>Eggs <span class="q">4</span></li>
+        <li>Fresh milk <span class="q">60 ml</span></li>
+        <li>Scallions, chopped <span class="q">2 stalks</span></li>
+        <li>Salt <span class="q">to taste</span></li>
+        <li>Cooked rice <span class="q">2 servings</span></li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Prep the shrimp</b>Clean and devein the shrimp (frozen shrimp work too), then pat them dry.</li>
+        <li><b>Egg mixture</b>Beat the eggs with the milk — it replaces cornstarch for a lighter result. Stir in the scallions and a pinch of salt.</li>
+        <li><b>Cook the shrimp</b>Heat a little oil over low heat and stir-fry the shrimp just until they turn pink and are cooked through. Remove and set aside.</li>
+        <li><b>Combine</b>Stir the cooked shrimp into the egg mixture.</li>
+        <li><b>Silky scramble</b>Add a little more oil to the wok. Pour in the shrimp-and-egg mixture and stir quickly in wide circles over medium-low heat.</li>
+        <li><b>Serve barely set</b>Stop while the eggs are still glossy and moist, and serve immediately over rice.</li>
+      </ol>
+      <div class="tipbox"><b>Don&rsquo;t overcook</b> — the eggs turn dry and hard in seconds. Take the pan off the heat a moment early; they finish cooking on the way to the table.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAY 4 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Day 4</span>
+    <h2 class="r-title">Cola Chicken Wings</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>15 min</b></span><span>The classic fail-proof 3&nbsp;:&nbsp;1 cola-to-soy ratio</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <h4>Main</h4>
+      <ul><li>Chicken wings <span class="q">~8 pieces</span></li></ul>
+      <h4>Golden sauce</h4>
+      <ul>
+        <li>Cola <span class="q">300 ml</span></li>
+        <li>Soy sauce <span class="q">100 ml</span></li>
+      </ul>
+      <h4>Aromatics</h4>
+      <ul>
+        <li>Scallion <span class="q">1 stalk</span></li>
+        <li>Ginger <span class="q">1 slice</span></li>
+        <li>Garlic <span class="q">2 cloves</span></li>
+      </ul>
+      <h4>Garnish</h4>
+      <ul><li>White sesame seeds <span class="q">to taste</span></li></ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Prep the wings</b>Pat the wings dry with paper towels so they don’t splatter. Score both sides of each wing with two diagonal cuts so the sauce can penetrate.</li>
+        <li><b>Pan-sear</b>Heat a little oil in a wok over medium heat. Sear the wings on both sides until golden and crispy, rendering the excess fat from the skin.</li>
+        <li><b>Braise</b>Pour in the soy sauce, then the cola. Add the ginger, garlic and scallion. Bring to a boil, then reduce to low heat, cover and simmer for 10 minutes.</li>
+        <li><b>Reduce the sauce</b>Remove the lid and discard the aromatics. Raise the heat to medium-high and keep turning the wings to coat them evenly until the sauce is thick, glossy and bubbling in large bubbles.</li>
+        <li><b>Serve</b>Arrange the wings on a plate and sprinkle with white sesame seeds.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAY 5 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Day 5</span>
+    <h2 class="r-title">Stir-Fried Glass Noodles with Pork Belly</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>~25 min</b> (+ noodle soak)</span><span>One-pan Taiwanese home cooking</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>Glass noodles <span class="q">2 bundles</span></li>
+        <li>Pork belly <span class="q">~300 g (½ strip)</span></li>
+        <li>Carrot <span class="q">1 small piece</span></li>
+        <li>Scallions <span class="q">2</span></li>
+        <li>Dried shiitake mushrooms <span class="q">2</span></li>
+        <li>Light soy sauce <span class="q">2 tbsp</span></li>
+        <li>Mushroom oyster sauce <span class="q">1 tbsp</span></li>
+        <li>White pepper <span class="q">to taste</span></li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Soak the glass noodles — start first</b>Put the glass noodles in a large bowl of water well ahead: they need a long soak to drink up water and untangle. Start this before anything else — it takes a while.</li>
+        <li><b>Prep</b>Peel and julienne the carrot; cut the scallions into sections, keeping whites and greens separate. Soak the dried shiitake in water, squeeze dry and slice — keep the soaking water.</li>
+        <li><b>Render the pork</b>Heat a lightly oiled pan and stir-fry the sliced pork belly until it colours and releases its fat.</li>
+        <li><b>Aromatics</b>Add the shiitake, carrot and scallion whites, and stir-fry until fragrant.</li>
+        <li><b>Season</b>Add the soy sauce, mushroom oyster sauce and white pepper, toss briefly, then pour in the reserved mushroom soaking water.</li>
+        <li><b>Finish</b>Drain the noodles, add them and cook until soft and translucent. Toss in the scallion greens and cook until the sauce is absorbed.</li>
+      </ol>
+      <div class="tipbox"><b>Make it yours:</b> the original cook seasons to taste — some readers add napa cabbage or a splash of vinegar at the end. Adjust freely.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAYS 6 & 8 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Days 6 &amp; 8</span>
+    <h2 class="r-title">Braised Beef Noodle Soup</h2>
+    <div class="r-meta"><span>One pot = <b>4 servings</b> (2 nights)</span><span>Time <b>~60 min</b></span><span>Taiwanese red-braised style — even better the next day</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <h4>Main</h4>
+      <ul>
+        <li>Beef brisket strips <span class="q">~700 g</span></li>
+        <li>Onion <span class="q">1</span></li>
+        <li>Carrot <span class="q">1</span></li>
+        <li>Tomato <span class="q">1</span></li>
+        <li>Ginger <span class="q">1 piece</span></li>
+        <li>Scallions <span class="q">4 stalks</span></li>
+        <li>Braising spice bag <span class="q">1–2</span></li>
+        <li>Water <span class="q">1.4 L</span></li>
+        <li>Wheat noodles <span class="q">4 servings</span></li>
+      </ul>
+      <h4>Seasonings</h4>
+      <ul>
+        <li>Spicy bean paste <span class="q">2 tbsp</span></li>
+        <li>Soy sauce <span class="q">120 ml</span></li>
+        <li>Rice wine <span class="q">60 ml</span></li>
+        <li>Dark soy sauce <span class="q">2 tbsp</span></li>
+        <li>Salt, white pepper <span class="q">to taste</span></li>
+        <li>Chicken powder <span class="q">to taste</span></li>
+      </ul>
+      <h4>Homemade spice bag — per bag</h4>
+      <ul>
+        <li>Star anise <span class="q">2</span></li>
+        <li>Cinnamon stick <span class="q">1 small</span></li>
+        <li>Sichuan peppercorns <span class="q">1 tsp</span></li>
+        <li>Fennel seeds <span class="q">1 tsp</span></li>
+        <li>Cloves <span class="q">3</span></li>
+        <li>Bay leaves <span class="q">2</span></li>
+      </ul>
+      <div class="subnote">The store packet is a &ldquo;Chinese medicine&rdquo; blend — this is the standard mix if you make your own. Wrap everything in a muslin cloth or a tea-filter bag.</div>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Prep</b>Wash everything. Cut the beef into chunks, the onion into wedges, the tomato into cubes and the carrot into bias-cut pieces.</li>
+        <li><b>Sear and season</b>Heat oil in a wok and briefly stir-fry the ginger. Add the beef and cook until no pink remains. Add the onion, then the spicy bean paste, soy sauce, rice wine, salt, chicken powder and white pepper. Stir well.</li>
+        <li><b>Build the pot</b>Transfer everything to a large pot. Add water to cover, then the scallions, tomato, carrot and the spice bag (store-bought or your homemade one).</li>
+        <li><b>Braise</b>Bring to a boil, then lower the heat and simmer for about 50 minutes, until the beef is as tender as you like. Fish out the onion, tomato, scallions and ginger for a clearer broth.</li>
+        <li><b>Serve</b>Cook the noodles, place them in bowls with some vegetables, ladle over the broth and beef, and garnish with fresh scallion.</li>
+      </ol>
+      <div class="tipbox"><b>Chef’s tip:</b> the soup deepens in flavour overnight — perfect for Day 8. Just reheat gently so the meat doesn’t turn mushy, and cook fresh noodles that evening.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DAYS 7 & 9 ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Days 7 &amp; 9</span>
+    <h2 class="r-title">Japanese Beef Curry</h2>
+    <div class="r-meta"><span>One pot = <b>4 servings</b> (2 nights)</span><span>Time <b>~60 min</b></span><span>With the ice-bath secret for tender brisket</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>Beef brisket strips <span class="q">~540 g</span></li>
+        <li>Onion <span class="q">1</span></li>
+        <li>Carrots <span class="q">2</span></li>
+        <li>Potatoes <span class="q">2–3</span></li>
+        <li>Broccoli <span class="q">1 small head</span></li>
+        <li>Curry roux (mild + sweet mix) <span class="q">3 blocks</span></li>
+        <li>Dark chocolate <span class="q">1 square</span></li>
+        <li>Bay leaves <span class="q">1–2</span></li>
+        <li>Water <span class="q">to cover</span></li>
+        <li>Salt <span class="q">to taste</span></li>
+        <li>Cooked rice <span class="q">4 servings</span></li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Wash &amp; blanch the beef</b>The classic prep for any meat: wash the brisket, dip it into boiling water for a minute, rinse it clean again and set aside.</li>
+        <li><b>Sear the beef</b>Pat the brisket dry. In a dry pan over medium-low heat, sear the pieces on both sides until golden brown — no oil needed.</li>
+        <li><b>Ice bath — the secret</b>Immediately plunge the seared meat into ice water and let it soak until the ice has completely melted. This keeps it tender and washes off excess fat. Drain, then cut into chunks.</li>
+        <li><b>Aromatics</b>In the same pan with its drippings, sauté the onion over low heat until soft. Add half the curry blocks and toast briefly to release their aroma. Add the carrots and toss to coat, then the beef, and coat everything well.</li>
+        <li><b>Braise</b>Add water to cover and the bay leaves. Bring to a boil over medium-high heat, skim off the foam, cover, and simmer on low for 20 minutes.</li>
+        <li><b>Add the potatoes</b>Add the potato chunks and simmer another 20 minutes, until everything is cooked through. Turn off the heat.</li>
+        <li><b>Final seasoning</b>With the residual heat, stir in the remaining curry blocks until dissolved. Taste, then round it out with the chocolate and a little salt.</li>
+        <li><b>Serve</b>Blanch the broccoli separately, stir it in, and serve the curry over rice.</li>
+      </ol>
+      <div class="tipbox"><b>Plan ahead:</b> this batch covers Day 9 too — save half and add the Day-9 broccoli freshly blanched when reheating.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EXTRA (not in this week's plan) ================= -->
+<div class="page">
+  <div class="r-head">
+    <span class="day-badge">Not planned this week</span>
+    <h2 class="r-title">Taiwanese Braised Pork (Hock &amp; Belly)</h2>
+    <div class="r-meta"><span>Serves <b>2</b></span><span>Time <b>~2 h 15</b></span><span>Caramel, soy and cola braise — slow and hands-off</span></div>
+  </div>
+  <div class="r-body">
+    <div class="ing">
+      <h3>Ingredients</h3>
+      <h4>Main</h4>
+      <ul>
+        <li>Pork hock, chopped into pieces <span class="q">~350 g</span></li>
+        <li>Pork belly, in large chunks <span class="q">~150 g</span></li>
+        <li>Pork shoulder (collar) <span class="q">~80 g</span></li>
+      </ul>
+      <h4>Aromatics</h4>
+      <ul>
+        <li>Ginger <span class="q">3 slices</span></li>
+        <li>Scallions, in sections <span class="q">1 stalk</span></li>
+        <li>Garlic, crushed <span class="q">3 cloves</span></li>
+        <li>Braising spice bag <span class="q">½ bag</span></li>
+      </ul>
+      <h4>Braising sauce</h4>
+      <ul>
+        <li>Rock sugar <span class="q">20 g</span></li>
+        <li>Soy sauce <span class="q">70 ml</span></li>
+        <li>Rice wine (+ a splash for blanching) <span class="q">40 ml</span></li>
+        <li>Oyster sauce (or thick soy paste) <span class="q">1 tbsp</span></li>
+        <li>Cola — classic, not zero sugar <span class="q">120 ml</span></li>
+        <li>Water, just enough to cover <span class="q">~330 ml</span></li>
+        <li>Cooking oil <span class="q">1 drizzle</span></li>
+      </ul>
+      <h4>Add-ins &amp; to serve</h4>
+      <ul>
+        <li>Eggs (boiled first, then braised) <span class="q">2</span></li>
+        <li>Kombu, dried tofu or tofu (optional) <span class="q">to taste</span></li>
+        <li>Cooked rice <span class="q">2 servings</span></li>
+      </ul>
+      <div class="subnote">Spice bag: same homemade blend as the beef soup (p. 7), or a store-bought packet.</div>
+    </div>
+    <div class="steps">
+      <h3>Method</h3>
+      <ol>
+        <li><b>Wash &amp; blanch the meat</b>The classic prep for any meat: wash all the pork and put it in a pot of cold water with half the ginger and a splash of rice wine (on top of the amount listed). Bring to a boil and boil 5 minutes to draw out the impurities. Drain, rinse well under cold water, pick off any hairs left on the hock skin, and set aside.</li>
+        <li><b>Make the caramel</b>Drizzle a little oil into the pot, add the rock sugar and melt it over very low heat until it forms amber bubbles.</li>
+        <li><b>Coat the meat</b>Add the meat and toss quickly over high heat so every piece is coated in caramel.</li>
+        <li><b>Aromatics</b>Add the rest of the ginger, the scallions and the garlic, and stir-fry until fragrant.</li>
+        <li><b>Deglaze and cover</b>Add the soy sauce, rice wine, oyster sauce, cola and the spice bag, then pour in water just to the level of the meat.</li>
+        <li><b>Simmer</b>Bring to a boil over high heat, then turn down to very low, cover and simmer for 1 h 30.</li>
+        <li><b>Boil and peel the eggs</b>While the meat simmers, cook the eggs in a separate pot of boiling water until hard-boiled (about 10 minutes), cool them in cold water and peel them.</li>
+        <li><b>Add-ins, then serve</b>Add the peeled eggs to the pot and any extras (kombu, dried tofu, tofu). Cover again and simmer 30 minutes more. Serve over rice with a spoonful of the sauce.</li>
+      </ol>
+      <div class="tipbox"><b>Tip:</b> use classic Coca-Cola, never the zero-sugar kind: its sugar is part of the glaze. Keep the caramel on very low heat.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

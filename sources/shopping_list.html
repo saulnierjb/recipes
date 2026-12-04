@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly Shopping List</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #2b2b2b;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  /* Screen preview only — in print the @page A4 margins do this job */
+  @media screen {
+    html { background: #efece5; }
+    body {
+      max-width: 720px; margin: 0 auto;
+      padding: 32px 36px 40px;
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+    }
+    @media (max-width: 640px) {
+      .columns { column-count: 1; }
+    }
+  }
+  header { border-bottom: 3px solid #2b2b2b; padding-bottom: 14px; margin-bottom: 18px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26pt; font-weight: normal; letter-spacing: 0.5px;
+  }
+  .subtitle { color: #8a6d3b; font-size: 10pt; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+
+  .menu-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+  }
+  .menu-day {
+    flex: 1 1 120px; border: 1px solid #ddd; border-radius: 6px; padding: 7px 9px;
+    background: #faf8f4;
+  }
+  .menu-day .d { font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; color: #8a6d3b; font-weight: 600; }
+  .menu-day .m { font-size: 9.5pt; font-weight: 600; margin-top: 1px; }
+
+  .note {
+    background: #f4efe6; border-left: 4px solid #8a6d3b; padding: 9px 12px;
+    font-size: 9.5pt; margin-bottom: 22px; border-radius: 0 6px 6px 0;
+  }
+
+  .columns { column-count: 2; column-gap: 26px; }
+  section { break-inside: avoid; margin-bottom: 20px; }
+  h2 {
+    font-family: Georgia, serif; font-size: 14pt; font-weight: normal;
+    border-bottom: 1.5px solid #2b2b2b; padding-bottom: 4px;
+  }
+  .sec-desc { font-size: 8.5pt; color: #999; margin: 3px 0 8px; }
+  h3 {
+    font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #8a6d3b; margin: 10px 0 3px;
+  }
+  ul.items { list-style: none; }
+  ul.items li {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 3.5px 0; border-bottom: 1px dotted #e0dbd2;
+  }
+  .box {
+    width: 11px; height: 11px; border: 1.5px solid #8a6d3b; border-radius: 2px;
+    flex: 0 0 auto; position: relative; top: 1px;
+  }
+  .item { font-weight: 600; }
+  .qty { color: #555; }
+  .use { margin-left: auto; color: #999; font-size: 8pt; text-align: right; white-space: nowrap; }
+
+  footer { margin-top: 14px; font-size: 8.5pt; color: #999; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Weekly Shopping List</h1>
+  <div class="subtitle">9-Day Dinner Plan &middot; Local Market &middot; Uber Eats &middot; Pantry</div>
+</header>
+
+<div class="menu-strip">
+  <div class="menu-day"><div class="d">Day 1</div><div class="m">Chili Chicken &amp; Clam Soup</div></div>
+  <div class="menu-day"><div class="d">Day 2</div><div class="m">No-Fry Braised Fish</div></div>
+  <div class="menu-day"><div class="d">Day 3</div><div class="m">Silky Egg &amp; Shrimp</div></div>
+  <div class="menu-day"><div class="d">Day 4</div><div class="m">Cola Chicken Wings</div></div>
+  <div class="menu-day"><div class="d">Day 5</div><div class="m">Stir-Fried Glass Noodles</div></div>
+  <div class="menu-day"><div class="d">Day 6</div><div class="m">Braised Beef Noodle Soup</div></div>
+  <div class="menu-day"><div class="d">Day 7</div><div class="m">Japanese Beef Curry</div></div>
+  <div class="menu-day"><div class="d">Day 8</div><div class="m">Braised Beef Noodle Soup</div></div>
+  <div class="menu-day"><div class="d">Day 9</div><div class="m">Japanese Beef Curry</div></div>
+</div>
+
+<div class="note">
+  <strong>Ordered by freshness:</strong> clams the day you buy them, then fish, shrimp, poultry, pork — beef last (it keeps longest). <strong>Cook once, eat twice:</strong> the beef noodle soup (Days 6 &amp; 8) and the beef curry (Days 7 &amp; 9) are each made as one batch of ~4 servings. Quantities below are for 2 people with those batches.
+</div>
+
+<div class="columns">
+
+<section>
+  <h2>Local Market</h2>
+  <div class="sec-desc">Fresh ingredients — buy this week</div>
+  <h3>Meat &amp; Seafood — ask by price: &asymp; NT$1,600 total (budget NT$1,500)</h3>
+  <ul class="items">
+    <li><span class="box"></span><span class="item">Black-bone (silkie) chicken</span><span class="qty">&frac14; chicken (= 2 legs) &middot; &asymp; NT$140</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">Fresh clams</span><span class="qty">~250 g &middot; &asymp; NT$50</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">White fish fillets (grouper)</span><span class="qty">2 (~200 g each) &middot; &asymp; NT$300</span><span class="use">Day 2</span></li>
+    <li><span class="box"></span><span class="item">Shrimp (peeled)</span><span class="qty">~250 g &middot; &asymp; NT$130</span><span class="use">Day 3</span></li>
+    <li><span class="box"></span><span class="item">Chicken wings</span><span class="qty">~8 pieces &middot; &asymp; NT$110</span><span class="use">Day 4</span></li>
+    <li><span class="box"></span><span class="item">Pork belly</span><span class="qty">~300 g &middot; &asymp; NT$90</span><span class="use">Day 5</span></li>
+    <li><span class="box"></span><span class="item">Beef brisket strips</span><span class="qty">~1.2 kg &middot; &asymp; NT$780</span><span class="use">Days 6–9</span></li>
+  </ul>
+  <h3>Produce</h3>
+  <ul class="items">
+    <li><span class="box"></span><span class="item">King oyster mushrooms</span><span class="qty">1 large</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">Garlic</span><span class="qty">5 cloves</span><span class="use">Days 1, 4</span></li>
+    <li><span class="box"></span><span class="item">Fresh ginger</span><span class="qty">1 large knob</span><span class="use">Days 2, 4, 6</span></li>
+    <li><span class="box"></span><span class="item">Scallions (green onions)</span><span class="qty">9 stalks</span><span class="use">Days 3–6</span></li>
+    <li><span class="box"></span><span class="item">Eggs</span><span class="qty">4</span><span class="use">Day 3</span></li>
+    <li><span class="box"></span><span class="item">Carrots</span><span class="qty">~3–4</span><span class="use">Noodles, Soup, Curry</span></li>
+    <li><span class="box"></span><span class="item">Onions</span><span class="qty">2</span><span class="use">Soup, Curry</span></li>
+    <li><span class="box"></span><span class="item">Tomato</span><span class="qty">1</span><span class="use">Soup</span></li>
+    <li><span class="box"></span><span class="item">Potatoes</span><span class="qty">2–3</span><span class="use">Curry</span></li>
+    <li><span class="box"></span><span class="item">Broccoli</span><span class="qty">1 small head</span><span class="use">Curry</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Uber Eats</h2>
+  <div class="sec-desc">Packaged goods to order this week</div>
+  <ul class="items">
+    <li><span class="box"></span><span class="item">Pickled peeled green chilies</span><span class="qty">&frac14; jar</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">Fresh milk</span><span class="qty">~60 ml (smallest bottle)</span><span class="use">Day 3</span></li>
+    <li><span class="box"></span><span class="item">Cola</span><span class="qty">1 can (300 ml)</span><span class="use">Day 4</span></li>
+    <li><span class="box"></span><span class="item">Glass noodles (mung bean vermicelli)</span><span class="qty">2 bundles</span><span class="use">Day 5</span></li>
+    <li><span class="box"></span><span class="item">Wheat noodles</span><span class="qty">4 servings</span><span class="use">Days 6 &amp; 8</span></li>
+    <li><span class="box"></span><span class="item">Braising spice bags</span><span class="qty">1–2 (or homemade)</span><span class="use">Beef soup</span></li>
+    <li><span class="box"></span><span class="item">Japanese curry roux</span><span class="qty">3 blocks (mild + sweet)</span><span class="use">Curry</span></li>
+    <li><span class="box"></span><span class="item">Dark chocolate</span><span class="qty">1 square</span><span class="use">Curry</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pantry Check</h2>
+  <div class="sec-desc">Long-life staples — restock only if running low</div>
+  <ul class="items">
+    <li><span class="box"></span><span class="item">Sesame oil</span><span class="qty">a few drops</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">Goji berries</span><span class="qty">1 small handful</span><span class="use">Day 1</span></li>
+    <li><span class="box"></span><span class="item">Rice wine</span><span class="qty">~60 ml</span><span class="use">Days 1, 6</span></li>
+    <li><span class="box"></span><span class="item">Soy sauce</span><span class="qty">~310 ml this week</span><span class="use">Days 2, 4, 5, 6</span></li>
+    <li><span class="box"></span><span class="item">Rice vinegar (white or black)</span><span class="qty">1 tbsp</span><span class="use">Day 2</span></li>
+    <li><span class="box"></span><span class="item">Rice</span><span class="qty">8 servings</span><span class="use">Fish, Shrimp, Curry</span></li>
+    <li><span class="box"></span><span class="item">White sesame seeds</span><span class="qty">for garnish</span><span class="use">Day 4</span></li>
+    <li><span class="box"></span><span class="item">Dried shiitake mushrooms</span><span class="qty">2 pieces</span><span class="use">Day 5</span></li>
+    <li><span class="box"></span><span class="item">Mushroom oyster sauce</span><span class="qty">1 tbsp</span><span class="use">Day 5</span></li>
+    <li><span class="box"></span><span class="item">Dark soy sauce</span><span class="qty">2 tbsp</span><span class="use">Beef soup</span></li>
+    <li><span class="box"></span><span class="item">Spicy bean paste (doubanjiang)</span><span class="qty">2 tbsp</span><span class="use">Beef soup</span></li>
+    <li><span class="box"></span><span class="item">Bay leaves</span><span class="qty">1–2 leaves</span><span class="use">Curry</span></li>
+    <li><span class="box"></span><span class="item">Ice cubes</span><span class="qty">for the curry beef ice bath</span><span class="use">Day 7</span></li>
+    <li><span class="box"></span><span class="item">Cooking oil</span><span class="qty">staple</span></li>
+    <li><span class="box"></span><span class="item">Salt</span><span class="qty">staple</span></li>
+    <li><span class="box"></span><span class="item">White pepper</span><span class="qty">staple</span></li>
+    <li><span class="box"></span><span class="item">Chicken powder / umami seasoning</span><span class="qty">to taste</span></li>
+    <li><span class="box"></span><span class="item">Red beans (azuki)</span><span class="qty">1 bag</span></li>
+    <li><span class="box"></span><span class="item">Mung beans (green)</span><span class="qty">1 bag</span></li>
+    <li><span class="box"></span><span class="item">Soybeans (yellow)</span><span class="qty">1 bag</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Living</h2>
+  <div class="sec-desc">Household &amp; toiletries — restock what's running low</div>
+  <ul class="items">
+    <li><span class="box"></span><span class="item">Toilet paper</span><span class="qty">1 pack</span></li>
+    <li><span class="box"></span><span class="item">Tissues</span><span class="qty">1 pack</span></li>
+    <li><span class="box"></span><span class="item">Wet wipes</span><span class="qty">1 pack</span></li>
+    <li><span class="box"></span><span class="item">Laundry detergent</span><span class="qty">1 bottle or refill</span></li>
+    <li><span class="box"></span><span class="item">Laundry scent beads (Lenor)</span><span class="qty">in-drum, 1 bottle</span></li>
+    <li><span class="box"></span><span class="item">Shampoo</span><span class="qty">1 bottle</span></li>
+    <li><span class="box"></span><span class="item">Face wash</span><span class="qty">1 tube</span></li>
+    <li><span class="box"></span><span class="item">Body wash</span><span class="qty">1 bottle</span></li>
+    <li><span class="box"></span><span class="item">Kitchen sponges</span><span class="qty">2–3</span></li>
+    <li><span class="box"></span><span class="item">Trash bags</span><span class="qty">1 roll</span></li>
+    <li><span class="box"></span><span class="item">Anti-mite electrostatic dusting sheets</span><span class="qty">1 dry + 1 wet</span></li>
+  </ul>
+</section>
+
+</div>
+
+<footer>Weekly meal plan &middot; Shopping list &middot; Pairs with the &ldquo;Weekly Recipe Book&rdquo;</footer>
+
+</body>
+</html>

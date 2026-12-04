@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📖</text></svg>">
 <meta name="robots" content="noindex, nofollow">
-<title>Weekly Recipe Book</title>
+<title>Recipe Book</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
   :root {
-    --ground: #faf8f4;
-    --card: #ffffff;
+    --ground: #f3efe7;
+    --card: #fffdf9;
     --ink: #2b2620;
     --muted: #8c8577;
     --accent: #8a6d3b;
@@ -18,124 +18,111 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #1c1917; --card: #26221d; --ink: #ece7dd; --muted: #9a9184;
+      --ground: #171412; --card: #26221d; --ink: #ece7dd; --muted: #9a9184;
       --accent: #c9a468; --accent-ink: #1c1917; --border: #3a342b; --soft: #211d18;
     }
   }
-  :root[data-theme="dark"] {
-    --ground: #1c1917; --card: #26221d; --ink: #ece7dd; --muted: #9a9184;
-    --accent: #c9a468; --accent-ink: #1c1917; --border: #3a342b; --soft: #211d18;
-  }
-  :root[data-theme="light"] {
-    --ground: #faf8f4; --card: #ffffff; --ink: #2b2620; --muted: #8c8577;
-    --accent: #8a6d3b; --accent-ink: #ffffff; --border: #e6e0d5; --soft: #f4efe6;
-  }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     background: var(--ground); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
-    font-size: 16px; line-height: 1.45; padding-bottom: 48px;
+    font-size: 16px; line-height: 1.45;
   }
+  button { font: inherit; }
 
+  /* ---- Top bar: back to contents + language (on every page) ---- */
   .top {
     position: sticky; top: 0; z-index: 10;
     background: var(--ground); border-bottom: 1px solid var(--border);
-    padding: 12px 18px;
+    padding: 10px 14px;
   }
-  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 640px; margin: 0 auto; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.4rem; letter-spacing: 0.2px; min-width: 0; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 640px; margin: 0 auto; min-height: 30px; }
+  .toc-link {
+    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .toc-link[hidden] { display: block; visibility: hidden; }
   .lang { display: flex; flex: 0 0 auto; border: 1.5px solid var(--accent); border-radius: 999px; overflow: hidden; }
   .lang button {
-    font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
     color: var(--accent); background: none; border: none; cursor: pointer;
     min-width: 48px; height: 28px; padding: 0; text-align: center;
   }
   .lang button.on { background: var(--accent); color: var(--accent-ink); }
   .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-  main { max-width: 640px; margin: 0 auto; padding: 16px 14px 0; }
-
-  /* ---- Plan panel ---- */
-  .plan {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 14px 16px; margin-bottom: 22px;
+  /* ---- The page ---- */
+  main { max-width: 640px; margin: 0 auto; padding: 14px 12px 84px; perspective: 1800px; }
+  .sheet {
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px 14px 14px 4px;
+    box-shadow: inset 10px 0 12px -10px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 22px 18px 24px 24px; min-height: calc(100vh - 150px);
   }
-  .plan h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.1rem; margin-bottom: 10px; }
-  .ppl { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
-  .ppl .lbl { font-size: 0.9rem; color: var(--muted); flex: 1; }
+  .sheet.turn-next { animation: turnNext 0.38s ease-out; transform-origin: left center; }
+  .sheet.turn-prev { animation: turnPrev 0.38s ease-out; transform-origin: right center; }
+  @keyframes turnNext { from { transform: rotateY(-16deg) translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes turnPrev { from { transform: rotateY(16deg) translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sheet.turn-next, .sheet.turn-prev { animation: none; } }
+  .folio { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+
+  /* ---- Preface ---- */
+  .preface { text-align: center; padding-top: 8vh; }
+  .preface h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 2.3rem; letter-spacing: 0.5px; }
+  .preface .rule { width: 64px; height: 3px; background: var(--accent); margin: 16px auto 10px; }
+  .preface .sub { text-transform: uppercase; letter-spacing: 3px; color: var(--accent); font-size: 0.78rem; margin-bottom: 34px; }
+  .preface .text { text-align: left; max-width: 440px; margin: 0 auto; }
+  .preface .text p { margin-bottom: 12px; font-size: 0.95rem; }
+  .preface .text h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.05rem; margin: 20px 0 6px; }
+  .open-btn {
+    display: inline-block; margin-top: 26px; padding: 10px 22px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+  }
+
+  /* ---- Contents ---- */
+  .contents h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.7rem; margin-bottom: 14px; }
+  .contents a {
+    display: flex; align-items: baseline; gap: 8px; padding: 11px 2px;
+    border-bottom: 1px solid var(--border); text-decoration: none; color: inherit;
+  }
+  .contents a:last-child { border-bottom: none; }
+  .contents .dish { font-family: Georgia, serif; font-size: 1.05rem; }
+  .contents .dots { flex: 1; border-bottom: 1.5px dotted var(--muted); opacity: 0.5; transform: translateY(-4px); min-width: 16px; }
+  .contents .pg { color: var(--accent); font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+  /* ---- Recipe ---- */
+  .r-head { border-bottom: 2.5px solid var(--ink); padding-bottom: 12px; margin-bottom: 14px; }
+  h2.r-title { font-family: Georgia, serif; font-size: 1.55rem; font-weight: 400; text-wrap: balance; }
+  .r-meta { color: var(--muted); font-size: 0.82rem; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .r-meta b { color: var(--ink); }
+  .ppl { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .ppl .lbl { font-size: 0.9rem; color: var(--muted); }
   .step-btn {
-    width: 34px; height: 34px; border-radius: 10px;
+    width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
     border: 1.5px solid var(--accent); background: none; color: var(--accent);
     font-size: 1.15rem; font-weight: 700; cursor: pointer; line-height: 1;
   }
   .step-btn:disabled { opacity: 0.35; cursor: default; }
   .step-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .ppl b { font-size: 1.25rem; min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
-  .mrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--border); }
-  .mrow:last-of-type { border-bottom: none; }
-  .mrow .rname { flex: 1; font-size: 0.92rem; font-weight: 600; }
-  .seg { display: flex; border: 1.5px solid var(--accent); border-radius: 9px; overflow: hidden; }
-  .seg button {
-    font: inherit; font-size: 0.82rem; font-weight: 700; padding: 5px 11px;
-    background: none; border: none; color: var(--accent); cursor: pointer;
-    border-left: 1.5px solid var(--accent);
+  .ppl input {
+    width: 58px; height: 34px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--ground); color: var(--ink); text-align: center;
+    font: inherit; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
   }
-  .seg button:first-child { border-left: none; }
-  .seg button.on { background: var(--accent); color: var(--accent-ink); }
-  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .plan-hint { font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
-
-  /* ---- Cover menu ---- */
-  .menu {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    overflow: hidden; margin-bottom: 14px;
-  }
-  .menu a {
-    display: flex; align-items: baseline; gap: 12px; padding: 10px 16px;
-    border-bottom: 1px solid var(--border); text-decoration: none; color: inherit;
-  }
-  .menu a:last-child { border-bottom: none; }
-  .menu .d {
-    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px;
-    color: var(--accent); font-weight: 700; min-width: 74px;
-  }
-  .menu .dish { font-family: Georgia, serif; font-size: 1rem; flex: 1; }
-  .menu .lo { color: var(--muted); font-size: 0.78rem; }
-  .note {
-    font-size: 0.82rem; color: var(--muted);
-    padding: 10px 12px; border-left: 3px solid var(--accent);
-    background: var(--card); border-radius: 0 8px 8px 0; margin-bottom: 26px;
-  }
-  .note b { color: var(--ink); }
-
-  /* ---- Recipe ---- */
-  .recipe {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px 16px 18px; margin-bottom: 26px; scroll-margin-top: 70px;
-  }
-  .recipe.off { opacity: 0.55; }
-  .r-head { border-bottom: 2.5px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
-  .day-badge {
-    display: inline-block; background: var(--accent); color: var(--accent-ink);
-    border-radius: 999px; font-size: 0.68rem; letter-spacing: 1.2px;
-    text-transform: uppercase; font-weight: 700; padding: 3px 12px; margin-bottom: 8px;
-  }
-  h3.r-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 400; text-wrap: balance; }
-  .r-meta { color: var(--muted); font-size: 0.82rem; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .r-meta b { color: var(--ink); }
-  .r-batch { color: var(--accent); font-weight: 600; }
+  .ppl input::-webkit-outer-spin-button, .ppl input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .ppl input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   .ing {
     background: var(--ground); border: 1px solid var(--border); border-radius: 12px;
     padding: 13px 16px; margin-bottom: 16px;
   }
-  .ing h4 {
+  .ing h4, .steps h4 {
     font-family: Georgia, serif; font-size: 1rem; font-weight: 400;
     border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px;
   }
+  .steps h4 { margin-bottom: 12px; }
   .ing h5 {
     font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.2px;
     color: var(--accent); margin: 10px 0 2px;
@@ -155,7 +142,7 @@
     content: counter(step);
     position: absolute; left: 0; top: 0;
     width: 28px; height: 28px; border-radius: 50%;
-    background: var(--ink); color: var(--ground);
+    background: var(--ink); color: var(--card);
     font-size: 0.92rem; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
   }
@@ -166,12 +153,28 @@
     border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.84rem; margin-top: 4px;
   }
   .tipbox b { color: var(--accent); }
-  .backtop { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+  .backtoc { display: inline-block; margin-top: 18px; font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  /* ---- Page turner ---- */
+  .pager {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--ground); border-top: 1px solid var(--border);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .pager-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 640px; margin: 0 auto; }
+  .turn {
+    border: 1.5px solid var(--accent); background: none; color: var(--accent);
+    border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    min-width: 0; white-space: nowrap;
+  }
+  .turn:disabled { opacity: 0.3; cursor: default; }
+  .turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pageno { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 </style>
 
-<header class="top" id="top">
+<header class="top">
   <div class="head-row">
-    <h1 id="title">Weekly Recipe Book</h1>
+    <a class="toc-link" id="toc-link" href="#contents"></a>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-en" type="button">EN</button>
       <button id="lang-fr" type="button">FR</button>
@@ -180,12 +183,15 @@
   </div>
 </header>
 
-<main>
-  <section class="plan" id="plan"></section>
-  <nav class="menu" id="menu"></nav>
-  <p class="note" id="covernote"></p>
-  <div id="recipes"></div>
-</main>
+<main><article class="sheet" id="sheet"></article></main>
+
+<nav class="pager" aria-label="Pages">
+  <div class="pager-row">
+    <button class="turn" id="prev" type="button"></button>
+    <span class="pageno" id="pageno"></span>
+    <button class="turn" id="next" type="button"></button>
+  </div>
+</nav>
 
 <script>
   // ---------- units & formatting ----------
@@ -891,161 +897,220 @@
     }
   ];
 
-  // The week's menu is built from the multipliers: one cook night per recipe with ×N ≥ 1,
-  // in RECIPES order (= perishability: clams first, then fish/shrimp, poultry, pork, beef),
-  // followed by the leftover nights of the ×2/×3 batches. ×0 recipes are skipped.
-  function nightsPlan() {
-    const nights = [];
-    for (const r of RECIPES) if (prefs.m[r.id] > 0) nights.push({ r: r, lo: false });
-    for (const r of RECIPES) for (let i = 1; i < prefs.m[r.id]; i++) nights.push({ r: r, lo: true });
-    return nights;
-  }
-  function dayLabel(n, L) {
-    return L === "zh" ? "第 " + n + " 天" : (L === "fr" ? "Jour " + n : "Day " + n);
-  }
-
+  // ---------- book ----------
+  // Page 1 = preface, page 2 = contents, then one recipe per page in alphabetical order
+  // of the current language. Each recipe page has its own number of people (default 1).
   const T = {
-    title: { en: "Weekly Recipe Book", fr: "Livre de recettes de la semaine", zh: "本週食譜" },
-    plan: { en: "This week", fr: "Cette semaine", zh: "本週計畫" },
-    people: { en: "Number of people", fr: "Nombre de personnes", zh: "用餐人數" },
-    planHint: { en: "×N = how many times you cook that recipe this week — ×0 skips it. All quantities below update automatically (one bigger pot, not separate cooks).",
-                fr: "×N = combien de fois vous cuisinez cette recette dans la semaine — ×0 la met de côté. Toutes les quantités ci-dessous se mettent à jour (une seule grande marmite, pas plusieurs cuissons).",
-                zh: "×N＝這道菜本週煮幾次——×0 表示這週不煮。以下所有份量會自動更新（一鍋加大，不用分次煮）。" },
-    covernote: { en: "<b>Cook once, eat twice:</b> recipes set to ×2 are cooked as one batch on the first night and reheated later in the week — they taste even better the next day.",
-                 fr: "<b>Cuisiner une fois, manger deux fois :</b> les recettes en ×2 se cuisinent en une seule fois le premier soir et se réchauffent plus tard dans la semaine — elles sont encore meilleures le lendemain.",
-                 zh: "<b>一次煮兩餐：</b>設為 ×2 的食譜第一晚一鍋煮好，之後再加熱——隔天更好吃。" },
-    leftovers: { en: "(leftovers)", fr: "(restes)", zh: "（回鍋）" },
-    serves: { en: "Serves", fr: "Pour", zh: "供" },
-    people2: { en: "people", fr: "pers.", zh: "人" },
+    title: { en: "Recipe Book", fr: "Livre de recettes", zh: "食譜" },
+    sub: { en: "Home cooking · {n} recipes", fr: "Cuisine maison · {n} recettes", zh: "家常菜・{n} 道" },
+    preface: {
+      en: ["One recipe per page, in alphabetical order. The contents, on the next page, link to each one; every page leads back to them.",
+           "Each page has its own number of people: type any number and all the quantities follow."],
+      fr: ["Une recette par page, dans l’ordre alphabétique. Le sommaire, page suivante, renvoie à chacune ; chaque page y ramène.",
+           "Chaque page a son propre nombre de personnes : tapez le nombre voulu, toutes les quantités suivent."],
+      zh: ["一頁一道菜，依菜名排序。下一頁的目錄可以直接連到每一道，每一頁也都能回到目錄。",
+           "每一頁都可以自己設定人數：輸入任何人數，所有份量都會跟著變。"]
+    },
+    habitsH: { en: "House habits", fr: "Habitudes de la maison", zh: "家裡的習慣" },
+    habits: {
+      en: ["Meat is always washed, blanched briefly and rinsed again before cooking.",
+           "Anything that needs a long soak or rest is step zero: start it before everything else."],
+      fr: ["La viande est toujours lavée, blanchie brièvement et rincée à nouveau avant la cuisson.",
+           "Ce qui demande un long trempage ou un repos est l’étape zéro : à lancer avant tout le reste."],
+      zh: ["肉一定先洗淨、滾水略燙、再沖洗乾淨，才開始料理。",
+           "需要長時間浸泡或醒麵的步驟就是第零步：最先開始。"]
+    },
+    open: { en: "Open the contents →", fr: "Ouvrir le sommaire →", zh: "打開目錄 →" },
+    contents: { en: "Contents", fr: "Sommaire", zh: "目錄" },
+    back: { en: "↩ Contents", fr: "↩ Sommaire", zh: "↩ 目錄" },
+    prev: { en: "‹ Previous", fr: "‹ Précédente", zh: "‹ 上一頁" },
+    next: { en: "Next ›", fr: "Suivante ›", zh: "下一頁 ›" },
+    page: { en: "Page {n}", fr: "Page {n}", zh: "第 {n} 頁" },
+    people: { en: "People", fr: "Personnes", zh: "人數" },
     time: { en: "Time", fr: "Temps", zh: "時間" },
-    batch1: { en: "one pot =", fr: "une marmite =", zh: "一鍋＝" },
-    skipped: { en: "not planned this week", fr: "pas prévue cette semaine", zh: "本週不煮" },
-    servings: { en: "servings", fr: "portions", zh: "人份" },
     ingredients: { en: "Ingredients", fr: "Ingrédients", zh: "食材" },
-    method: { en: "Method", fr: "Préparation", zh: "作法" },
-    backtop: { en: "↑ Back to menu", fr: "↑ Retour au menu", zh: "↑ 回到菜單" }
+    method: { en: "Method", fr: "Préparation", zh: "作法" }
   };
+  const LOCALE = { en: "en", fr: "fr", zh: "zh-Hant-TW" };
+  const MAXP = 99;
 
   // ---------- state ----------
-  const PKEY = "weekly-book-prefs-v1";
-  let prefs = { p: 2, m: {}, lang: "en" };
+  const PKEY = "recipe-book-prefs-v2";
+  let prefs = { lang: "en", pp: {} };
+  try {
+    const old = JSON.parse(localStorage.getItem("weekly-book-prefs-v1")) || {};
+    if (old.lang) prefs.lang = old.lang;
+  } catch (e) {}
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(PKEY)) || {}); } catch (e) {}
-  for (const r of RECIPES) if (![0,1,2,3].includes(prefs.m[r.id])) prefs.m[r.id] = r.def;
   if (!["en","fr","zh"].includes(prefs.lang)) prefs.lang = "en";
-  if (!(prefs.p >= 1 && prefs.p <= 8)) prefs.p = 2;
+  if (!prefs.pp || typeof prefs.pp !== "object") prefs.pp = {};
+  const people = id => { const n = prefs.pp[id]; return Number.isInteger(n) && n >= 1 && n <= MAXP ? n : 1; };
   const save = () => { try { localStorage.setItem(PKEY, JSON.stringify(prefs)); } catch (e) {} };
+
+  // ---------- pages ----------
+  function order() {
+    const L = prefs.lang, coll = new Intl.Collator(LOCALE[L]);
+    return RECIPES.slice().sort((a, b) => coll.compare(a.name[L], b.name[L]));
+  }
+  function pages() { return ["preface", "contents"].concat(order().map(r => r.id)); }
+  function hashOf(p) { return p === "preface" ? "#preface" : p === "contents" ? "#contents" : "#r-" + p; }
+  function pageFromHash() {
+    const h = location.hash.slice(1);
+    if (h === "contents") return "contents";
+    if (h.startsWith("r-") && RECIPES.some(r => r.id === h.slice(2))) return h.slice(2);
+    return "preface";
+  }
 
   // ---------- render ----------
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  const sheet = document.getElementById("sheet");
+  let current = null;
 
-  function renderPlan() {
-    const L = prefs.lang, plan = document.getElementById("plan");
-    plan.innerHTML = "";
-    plan.appendChild(el("h2", null, T.plan[L]));
+  function folio(L, n) { return el("div", "folio", T.page[L].replace("{n}", n)); }
+
+  function renderPreface(L) {
+    const box = el("div", "preface");
+    box.appendChild(el("h1", null, T.title[L]));
+    box.appendChild(el("div", "rule"));
+    box.appendChild(el("div", "sub", T.sub[L].replace("{n}", RECIPES.length)));
+    const text = el("div", "text");
+    for (const p of T.preface[L]) text.appendChild(el("p", null, p));
+    text.appendChild(el("h2", null, T.habitsH[L]));
+    for (const p of T.habits[L]) text.appendChild(el("p", null, p));
+    box.appendChild(text);
+    const a = el("a", "open-btn", T.open[L]); a.href = "#contents";
+    box.appendChild(a);
+    sheet.appendChild(box);
+  }
+
+  function renderContents(L) {
+    const box = el("div", "contents");
+    box.appendChild(folio(L, 2));
+    box.appendChild(el("h2", null, T.contents[L]));
+    order().forEach((r, i) => {
+      const a = el("a"); a.href = hashOf(r.id);
+      a.append(el("span", "dish", r.name[L]), el("span", "dots"), el("span", "pg", String(i + 3)));
+      box.appendChild(a);
+    });
+    sheet.appendChild(box);
+  }
+
+  function fillIngredients(ing, r, L) {
+    ing.innerHTML = "";
+    const f = people(r.id) / 2;  // every recipe is encoded for 2 people
+    ing.appendChild(el("h4", null, T.ingredients[L]));
+    for (const g of r.groups) {
+      if (g.label) ing.appendChild(el("h5", null, g.label[L]));
+      const ul = el("ul");
+      for (const it of g.items) {
+        const li = el("li");
+        li.appendChild(el("span", null, it.n[L]));
+        li.appendChild(el("span", "q", fmtQ(it.q, it.u, g.fixed ? 1 : f, it.approx, L)));
+        ul.appendChild(li);
+      }
+      ing.appendChild(ul);
+      if (g.subnote) ing.appendChild(el("p", "subnote", g.subnote[L]));
+    }
+  }
+
+  function renderRecipe(r, L, n) {
+    sheet.appendChild(folio(L, n));
+    const head = el("div", "r-head");
+    head.appendChild(el("h2", "r-title", r.name[L]));
+    const meta = el("div", "r-meta");
+    meta.appendChild(el("span", null, T.time[L] + " <b>" + r.time + "</b>"));
+    meta.appendChild(el("span", null, r.note[L]));
+    head.appendChild(meta);
+
+    const ing = el("div", "ing");
     const ppl = el("div", "ppl");
     ppl.appendChild(el("span", "lbl", T.people[L]));
-    const minus = el("button", "step-btn", "−"); minus.type = "button"; minus.disabled = prefs.p <= 1;
-    const num = el("b", null, prefs.p);
-    const plus = el("button", "step-btn", "+"); plus.type = "button"; plus.disabled = prefs.p >= 8;
-    minus.onclick = () => { if (prefs.p > 1) { prefs.p--; save(); renderAll(); } };
-    plus.onclick = () => { if (prefs.p < 8) { prefs.p++; save(); renderAll(); } };
-    ppl.append(minus, num, plus);
-    plan.appendChild(ppl);
-    for (const r of RECIPES) {
-      const row = el("div", "mrow");
-      row.appendChild(el("span", "rname", r.name[L]));
-      const seg = el("div", "seg");
-      seg.setAttribute("role", "group");
-      seg.setAttribute("aria-label", r.name[L]);
-      for (const v of [0, 1, 2, 3]) {
-        const b = el("button", prefs.m[r.id] === v ? "on" : "", "×" + v);
-        b.type = "button";
-        b.setAttribute("aria-pressed", prefs.m[r.id] === v ? "true" : "false");
-        b.onclick = () => { prefs.m[r.id] = v; save(); renderAll(); };
-        seg.appendChild(b);
-      }
-      row.appendChild(seg);
-      plan.appendChild(row);
+    const minus = el("button", "step-btn", "−"); minus.type = "button"; minus.setAttribute("aria-label", "−1");
+    const input = el("input"); input.type = "number"; input.min = "1"; input.max = String(MAXP);
+    input.inputMode = "numeric"; input.value = people(r.id); input.setAttribute("aria-label", T.people[L]);
+    const plus = el("button", "step-btn", "+"); plus.type = "button"; plus.setAttribute("aria-label", "+1");
+    const set = v => {
+      prefs.pp[r.id] = Math.min(MAXP, Math.max(1, v)); save();
+      input.value = prefs.pp[r.id];
+      minus.disabled = prefs.pp[r.id] <= 1; plus.disabled = prefs.pp[r.id] >= MAXP;
+      fillIngredients(ing, r, L);
+    };
+    minus.disabled = people(r.id) <= 1; plus.disabled = people(r.id) >= MAXP;
+    minus.onclick = () => set(people(r.id) - 1);
+    plus.onclick = () => set(people(r.id) + 1);
+    input.oninput = () => { const v = parseInt(input.value, 10); if (v >= 1) set(v); };
+    input.onblur = () => { input.value = people(r.id); };
+    ppl.append(minus, input, plus);
+    head.appendChild(ppl);
+    sheet.appendChild(head);
+
+    fillIngredients(ing, r, L);
+    sheet.appendChild(ing);
+
+    const steps = el("div", "steps");
+    steps.appendChild(el("h4", null, T.method[L]));
+    const ol = el("ol");
+    for (const s of r.steps) {
+      const li = el("li");
+      li.appendChild(el("b", null, s.t[L]));
+      li.appendChild(el("p", null, s.d[L]));
+      ol.appendChild(li);
     }
-    plan.appendChild(el("p", "plan-hint", T.planHint[L]));
+    steps.appendChild(ol);
+    if (r.tip) steps.appendChild(el("div", "tipbox", "<b>💡</b> " + r.tip[L]));
+    const back = el("a", "backtoc", T.back[L]); back.href = "#contents";
+    steps.appendChild(back);
+    sheet.appendChild(steps);
   }
 
-  function renderMenu() {
-    const L = prefs.lang, menu = document.getElementById("menu");
-    menu.innerHTML = "";
-    nightsPlan().forEach((m, i) => {
-      const a = el("a", null);
-      a.href = "#r-" + m.r.id;
-      a.append(el("span", "d", dayLabel(i + 1, L)), el("span", "dish", m.r.name[L] + (m.lo ? ' <span class="lo">' + T.leftovers[L] + "</span>" : "")));
-      menu.appendChild(a);
-    });
-    document.getElementById("covernote").innerHTML = T.covernote[prefs.lang];
-  }
-
-  function renderRecipes() {
-    const L = prefs.lang, root = document.getElementById("recipes");
-    root.innerHTML = "";
-    for (const r of RECIPES) {
-      const M = prefs.m[r.id];
-      // ×0: keep the recipe readable at base quantities, greyed out and marked as skipped.
-      const f = (prefs.p / 2) * (M || 1);
-      const sec = el("section", "recipe" + (M === 0 ? " off" : ""));
-      sec.id = "r-" + r.id;
-
-      const head = el("div", "r-head");
-      head.appendChild(el("span", "day-badge", r.short[L] + " · ×" + M));
-      head.appendChild(el("h3", "r-title", r.name[L]));
-      const meta = el("div", "r-meta");
-      meta.appendChild(el("span", null, T.serves[L] + " <b>" + prefs.p + "</b> " + T.people2[L]));
-      meta.appendChild(el("span", null, T.time[L] + " <b>" + r.time + "</b>"));
-      meta.appendChild(el("span", "r-batch", M === 0 ? T.skipped[L] : T.batch1[L] + " " + (prefs.p * M) + " " + T.servings[L]));
-      meta.appendChild(el("span", null, r.note[L]));
-      head.appendChild(meta);
-      sec.appendChild(head);
-
-      const ing = el("div", "ing");
-      ing.appendChild(el("h4", null, T.ingredients[L]));
-      for (const g of r.groups) {
-        if (g.label) ing.appendChild(el("h5", null, g.label[L]));
-        const ul = el("ul");
-        for (const it of g.items) {
-          const li = el("li");
-          li.appendChild(el("span", null, it.n[L]));
-          li.appendChild(el("span", "q", fmtQ(it.q, it.u, g.fixed ? 1 : f, it.approx, L)));
-          ul.appendChild(li);
-        }
-        ing.appendChild(ul);
-        if (g.subnote) ing.appendChild(el("p", "subnote", g.subnote[L]));
-      }
-      sec.appendChild(ing);
-
-      const steps = el("div", "steps");
-      const ol = el("ol");
-      for (const s of r.steps) {
-        const li = el("li");
-        li.appendChild(el("b", null, s.t[L]));
-        li.appendChild(el("p", null, s.d[L]));
-        ol.appendChild(li);
-      }
-      steps.appendChild(ol);
-      if (r.tip) steps.appendChild(el("div", "tipbox", "<b>💡</b> " + r.tip[L]));
-      const back = el("a", "backtop", T.backtop[L]);
-      back.href = "#top";
-      steps.appendChild(back);
-      sec.appendChild(steps);
-      root.appendChild(sec);
-    }
-  }
-
-  function renderAll() {
-    const L = prefs.lang;
-    document.getElementById("title").textContent = T.title[L];
+  function render(dir) {
+    const L = prefs.lang, list = pages(), p = pageFromHash(), i = list.indexOf(p);
+    document.documentElement.lang = L === "zh" ? "zh-Hant" : L;
+    document.title = T.title[L];
     for (const k of ["en","fr","zh"]) document.getElementById("lang-" + k).className = L === k ? "on" : "";
-    renderPlan(); renderMenu(); renderRecipes();
+    const toc = document.getElementById("toc-link");
+    toc.textContent = T.back[L]; toc.hidden = p === "contents" || p === "preface";
+
+    sheet.innerHTML = "";
+    if (p === "preface") renderPreface(L);
+    else if (p === "contents") renderContents(L);
+    else renderRecipe(RECIPES.find(r => r.id === p), L, i + 1);
+
+    const prev = document.getElementById("prev"), next = document.getElementById("next");
+    prev.textContent = T.prev[L]; next.textContent = T.next[L];
+    prev.disabled = i <= 0; next.disabled = i >= list.length - 1;
+    document.getElementById("pageno").textContent = (i + 1) + " / " + list.length;
+
+    sheet.classList.remove("turn-next", "turn-prev");
+    if (dir) { void sheet.offsetWidth; sheet.classList.add(dir > 0 ? "turn-next" : "turn-prev"); }
+    current = p;
   }
 
-  document.getElementById("lang-en").onclick = () => { prefs.lang = "en"; save(); renderAll(); };
-  document.getElementById("lang-fr").onclick = () => { prefs.lang = "fr"; save(); renderAll(); };
-  document.getElementById("lang-zh").onclick = () => { prefs.lang = "zh"; save(); renderAll(); };
-  renderAll();
+  function go(delta) {
+    const list = pages(), i = list.indexOf(pageFromHash()) + delta;
+    if (i >= 0 && i < list.length) location.hash = hashOf(list[i]);
+  }
+
+  window.addEventListener("hashchange", () => {
+    const list = pages(), from = list.indexOf(current), to = list.indexOf(pageFromHash());
+    render(to === from ? 0 : (to > from ? 1 : -1));
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("prev").onclick = () => go(-1);
+  document.getElementById("next").onclick = () => go(1);
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+  });
+  let tx = null, ty = null;
+  sheet.addEventListener("touchstart", e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  sheet.addEventListener("touchend", e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  for (const k of ["en","fr","zh"]) document.getElementById("lang-" + k).onclick = () => { prefs.lang = k; save(); render(0); };
+  render(0);
 </script>

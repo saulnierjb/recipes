@@ -38,12 +38,12 @@
     background: var(--ground); border-bottom: 1px solid var(--border);
     padding: 10px 14px;
   }
-  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 640px; margin: 0 auto; min-height: 30px; }
+  .head-row { display: flex; align-items: center; justify-content: flex-end; gap: 14px; max-width: 640px; margin: 0 auto; min-height: 30px; }
   .toc-link {
     color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.88rem;
     min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .toc-link[hidden] { display: block; visibility: hidden; }
+  .toc-link[hidden], .toc-bottom[hidden] { display: none; }
   .lang { display: flex; flex: 0 0 auto; border: 1.5px solid var(--accent); border-radius: 999px; overflow: hidden; }
   .lang button {
     font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
@@ -153,7 +153,6 @@
     border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.84rem; margin-top: 4px;
   }
   .tipbox b { color: var(--accent); }
-  .backtoc { display: inline-block; margin-top: 18px; font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 600; }
 
   /* ---- Page turner ---- */
   .pager {
@@ -169,7 +168,9 @@
   }
   .turn:disabled { opacity: 0.3; cursor: default; }
   .turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pageno { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .mid { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .toc-bottom { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+  .pageno { color: var(--muted); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
 </style>
 
 <header class="top">
@@ -188,7 +189,7 @@
 <nav class="pager" aria-label="Pages">
   <div class="pager-row">
     <button class="turn" id="prev" type="button"></button>
-    <span class="pageno" id="pageno"></span>
+    <div class="mid"><a class="toc-bottom" id="toc-bottom" href="#contents"></a><span class="pageno" id="pageno"></span></div>
     <button class="turn" id="next" type="button"></button>
   </div>
 </nav>
@@ -1058,8 +1059,6 @@
     }
     steps.appendChild(ol);
     if (r.tip) steps.appendChild(el("div", "tipbox", "<b>💡</b> " + r.tip[L]));
-    const back = el("a", "backtoc", T.back[L]); back.href = "#contents";
-    steps.appendChild(back);
     sheet.appendChild(steps);
   }
 
@@ -1069,7 +1068,9 @@
     document.title = T.title[L];
     for (const k of ["en","fr","zh"]) document.getElementById("lang-" + k).className = L === k ? "on" : "";
     const toc = document.getElementById("toc-link");
-    toc.textContent = T.back[L]; toc.hidden = p === "contents" || p === "preface";
+    const tocB = document.getElementById("toc-bottom");
+    toc.textContent = tocB.textContent = T.back[L];
+    toc.hidden = tocB.hidden = p === "contents";
 
     sheet.innerHTML = "";
     if (p === "preface") renderPreface(L);

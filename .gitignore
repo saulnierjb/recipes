@@ -2,3 +2,8 @@
 CLAUDE.md
 .claude/settings.local.json
 .DS_Store
+
+# Not part of the public site: party pages and side recipes stay local.
+sources/saturday_*.html
+sources/dumplings_app.html
+sources/mochi_app.html

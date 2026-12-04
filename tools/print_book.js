@@ -14,7 +14,6 @@ const list = RECIPES.slice().sort((a, b) => new Intl.Collator("en").compare(a.na
 let h = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Recipe Book</title>\n' + style + '\n</head>\n<body>\n\n';
 h += '<!-- Generated from sources/recipe_book_app.html (EN, 2 people). -->\n';
 h += '<div class="page cover">\n  <h1>' + T.title.en + '</h1>\n  <div class="rule"></div>\n  <div class="sub">' + T.sub.en.replace("{n}", RECIPES.length) + '</div>\n  <div class="tip">\n';
-h += '    <p style="margin-bottom:8px">One recipe per page, in alphabetical order. Quantities are for 2 people.</p>\n';
 h += '    <p><b>' + T.habitsH.en + ':</b> ' + T.habits.en.map(esc).join(" ") + '</p>\n  </div>\n</div>\n\n';
 h += '<div class="page cover">\n  <h1>' + T.contents.en + '</h1>\n  <div class="rule"></div>\n  <table class="menu-table">\n';
 list.forEach((r, i) => { h += '    <tr><td class="day">' + (i + 1) + '</td><td class="dish">' + esc(r.name.en) + '</td></tr>\n'; });

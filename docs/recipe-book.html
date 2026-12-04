@@ -898,20 +898,12 @@
   const T = {
     title: { en: "Recipe Book", fr: "Livre de recettes", zh: "食譜" },
     sub: { en: "Home cooking · {n} recipes", fr: "Cuisine maison · {n} recettes", zh: "家常菜・{n} 道" },
-    preface: {
-      en: ["One recipe per page, in alphabetical order. The contents, on the next page, link to each one; every page leads back to them.",
-           "Each page has its own number of people: type any number and all the quantities follow."],
-      fr: ["Une recette par page, dans l’ordre alphabétique. Le sommaire, page suivante, renvoie à chacune ; chaque page y ramène.",
-           "Chaque page a son propre nombre de personnes : tapez le nombre voulu, toutes les quantités suivent."],
-      zh: ["一頁一道菜，依菜名排序。下一頁的目錄可以直接連到每一道，每一頁也都能回到目錄。",
-           "每一頁都可以自己設定人數：輸入任何人數，所有份量都會跟著變。"]
-    },
     habitsH: { en: "House habits", fr: "Habitudes de la maison", zh: "家裡的習慣" },
     habits: {
       en: ["Meat is always washed, blanched briefly and rinsed again before cooking.",
            "Anything that needs a long soak or rest is step zero: start it before everything else."],
       fr: ["La viande est toujours lavée, blanchie brièvement et rincée à nouveau avant la cuisson.",
-           "Ce qui demande un long trempage ou un repos est l’étape zéro : à lancer avant tout le reste."],
+           "Ce qui demande un long trempage ou un repos est l’étape zéro : à lancer avant tout le reste."],
       zh: ["肉一定先洗淨、滾水略燙、再沖洗乾淨，才開始料理。",
            "需要長時間浸泡或醒麵的步驟就是第零步：最先開始。"]
     },
@@ -969,7 +961,6 @@
     box.appendChild(el("div", "rule"));
     box.appendChild(el("div", "sub", T.sub[L].replace("{n}", RECIPES.length)));
     const text = el("div", "text");
-    for (const p of T.preface[L]) text.appendChild(el("p", null, p));
     text.appendChild(el("h2", null, T.habitsH[L]));
     for (const p of T.habits[L]) text.appendChild(el("p", null, p));
     box.appendChild(text);

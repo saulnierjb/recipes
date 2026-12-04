@@ -8,18 +8,18 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: #2b2b2b; font-size: 10.5pt; line-height: 1.5;
+    color: #1a1a1a; font-size: 10.5pt; line-height: 1.5;
   }
   /* Screen preview only — in print the @page A4 margins do this job */
   @media screen {
-    html { background: #efece5; }
+    html { background: #f2f2f0; }
     body {
       max-width: 720px; margin: 0 auto;
       padding: 32px 36px 40px;
       background: #ffffff;
       box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
     }
-    .page { padding-bottom: 28px; border-bottom: 1px solid #e0dbd2; margin-bottom: 28px; }
+    .page { padding-bottom: 28px; border-bottom: 1px solid #e2e2e2; margin-bottom: 28px; }
     .page:last-child { border-bottom: none; margin-bottom: 0; }
   }
   .page { page-break-after: always; }
@@ -31,50 +31,50 @@
     font-family: Georgia, "Times New Roman", serif; font-size: 34pt; font-weight: normal;
     letter-spacing: 1px;
   }
-  .cover .rule { width: 70px; height: 3px; background: #8a6d3b; margin: 18px auto 10px; }
-  .cover .sub { text-transform: uppercase; letter-spacing: 3px; color: #8a6d3b; font-size: 10pt; margin-bottom: 46px; }
+  .cover .rule { width: 70px; height: 3px; background: #4e8565; margin: 18px auto 10px; }
+  .cover .sub { text-transform: uppercase; letter-spacing: 3px; color: #4e8565; font-size: 10pt; margin-bottom: 46px; }
   .menu-table { width: 78%; margin: 0 auto; border-collapse: collapse; text-align: left; }
-  .menu-table td { padding: 10px 14px; border-bottom: 1px solid #e6e0d6; }
+  .menu-table td { padding: 10px 14px; border-bottom: 1px solid #e2e2e2; }
   .menu-table .day {
     font-size: 9pt; text-transform: uppercase; letter-spacing: 1.5px;
-    color: #8a6d3b; font-weight: 600; width: 80px; white-space: nowrap;
+    color: #4e8565; font-weight: 600; width: 80px; white-space: nowrap;
   }
   .menu-table .dish { font-family: Georgia, serif; font-size: 13pt; }
   .menu-table .pg { color: #999; font-size: 9pt; text-align: right; }
   .cover .tip {
-    margin: 46px auto 0; width: 70%; background: #f4efe6; border-radius: 8px;
+    margin: 46px auto 0; width: 70%; background: #eef6f0; border-radius: 8px;
     padding: 14px 18px; font-size: 9.5pt; text-align: left;
   }
 
   /* ---------- Recipe pages ---------- */
-  .r-head { border-bottom: 3px solid #2b2b2b; padding-bottom: 12px; margin-bottom: 16px; }
+  .r-head { border-bottom: 3px solid #1a1a1a; padding-bottom: 12px; margin-bottom: 16px; }
   .day-badge {
-    display: inline-block; background: #8a6d3b; color: #fff; border-radius: 999px;
+    display: inline-block; background: #4e8565; color: #fff; border-radius: 999px;
     font-size: 8.5pt; letter-spacing: 1.5px; text-transform: uppercase;
     padding: 3px 12px; margin-bottom: 8px;
   }
   h2.r-title { font-family: Georgia, serif; font-size: 22pt; font-weight: normal; }
   .r-meta { color: #777; font-size: 9.5pt; margin-top: 5px; }
   .r-meta span { margin-right: 18px; }
-  .r-meta b { color: #2b2b2b; }
+  .r-meta b { color: #1a1a1a; }
 
   .r-body { display: flex; gap: 26px; }
   .ing {
-    flex: 0 0 34%; background: #faf8f4; border: 1px solid #eee5d8;
+    flex: 0 0 34%; background: #f7faf8; border: 1px solid #dfe9e2;
     border-radius: 8px; padding: 14px 16px; align-self: flex-start;
   }
   .ing h3, .steps h3 {
     font-family: Georgia, serif; font-size: 12pt; font-weight: normal;
-    border-bottom: 1.5px solid #2b2b2b; padding-bottom: 4px; margin-bottom: 8px;
+    border-bottom: 1.5px solid #1a1a1a; padding-bottom: 4px; margin-bottom: 8px;
   }
   .ing h4 {
     font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5px;
-    color: #8a6d3b; margin: 10px 0 3px;
+    color: #4e8565; margin: 10px 0 3px;
   }
   .ing ul { list-style: none; }
-  .ing li { padding: 2.5px 0; border-bottom: 1px dotted #e0dbd2; font-size: 9.5pt; }
+  .ing li { padding: 2.5px 0; border-bottom: 1px dotted #e2e2e2; font-size: 9.5pt; }
   .ing li:last-child { border-bottom: none; }
-  .ing .q { color: #8a6d3b; font-weight: 600; }
+  .ing .q { color: #4e8565; font-weight: 600; }
   .ing .subnote { font-size: 8pt; color: #999; margin-top: 6px; }
 
   .steps { flex: 1; }
@@ -87,16 +87,16 @@
     content: counter(step);
     position: absolute; left: 0; top: 1px;
     width: 26px; height: 26px; border-radius: 50%;
-    background: #2b2b2b; color: #fff;
+    background: #1a1a1a; color: #fff;
     font-size: 11pt; font-weight: 600;
     display: flex; align-items: center; justify-content: center;
   }
   .steps li b { display: block; font-size: 10.5pt; margin-bottom: 1px; }
   .tipbox {
-    margin-top: 14px; background: #f4efe6; border-left: 4px solid #8a6d3b;
+    margin-top: 14px; background: #eef6f0; border-left: 4px solid #4e8565;
     border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 9.5pt;
   }
-  .tipbox b { color: #8a6d3b; }
+  .tipbox b { color: #4e8565; }
 </style>
 </head>
 <body>

@@ -7,20 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
   :root {
-    --ground: #f3efe7;
-    --card: #fffdf9;
-    --ink: #2b2620;
-    --muted: #8c8577;
-    --accent: #8a6d3b;
-    --accent-ink: #ffffff;
-    --border: #e6e0d5;
-    --soft: #f4efe6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #171412; --card: #26221d; --ink: #ece7dd; --muted: #9a9184;
-      --accent: #c9a468; --accent-ink: #1c1917; --border: #3a342b; --soft: #211d18;
-    }
+    --ground: #f2f2f0;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #6e6e6e;
+    --accent: #4e8565;
+    --accent-fill: #cfe6d7;
+    --border: #e2e2e2;
+    --soft: #eef6f0;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,14 +44,14 @@
     color: var(--accent); background: none; border: none; cursor: pointer;
     min-width: 48px; height: 28px; padding: 0; text-align: center;
   }
-  .lang button.on { background: var(--accent); color: var(--accent-ink); }
+  .lang button.on { background: var(--accent-fill); color: var(--ink); }
   .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
   /* ---- The page ---- */
   main { max-width: 640px; margin: 0 auto; padding: 14px 12px 84px; perspective: 1800px; }
   .sheet {
     background: var(--card); border: 1px solid var(--border); border-radius: 4px 14px 14px 4px;
-    box-shadow: inset 10px 0 12px -10px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: inset 10px 0 12px -10px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.06);
     padding: 22px 18px 24px 24px; min-height: calc(100vh - 150px);
   }
   .sheet.turn-next { animation: turnNext 0.38s ease-out; transform-origin: left center; }
@@ -77,7 +71,7 @@
   .preface .text h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.05rem; margin: 20px 0 6px; }
   .open-btn {
     display: inline-block; margin-top: 26px; padding: 10px 22px; border-radius: 999px;
-    background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+    background: var(--accent-fill); color: var(--ink); text-decoration: none; font-weight: 600;
   }
 
   /* ---- Contents ---- */

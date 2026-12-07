@@ -149,6 +149,17 @@
   }
   .tipbox b { color: var(--accent); }
 
+  /* ---- Two columns on wide screens: ingredients left (they stay in view), method right ---- */
+  @media (min-width: 720px) {
+    main, .head-row, .pager-row { max-width: 940px; }
+    .contents { max-width: 560px; margin: 0 auto; }
+    .r-body { display: grid; grid-template-columns: minmax(240px, 34%) 1fr; gap: 26px; align-items: start; }
+    .r-body .ing {
+      position: sticky; top: 64px; margin-bottom: 0;
+      max-height: calc(100vh - 140px); overflow-y: auto;
+    }
+  }
+
   /* ---- Page turner ---- */
   .pager {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
@@ -1032,7 +1043,8 @@
     sheet.appendChild(head);
 
     fillIngredients(ing, r, L);
-    sheet.appendChild(ing);
+    const body = el("div", "r-body");
+    body.appendChild(ing);
 
     const steps = el("div", "steps");
     steps.appendChild(el("h4", null, T.method[L]));
@@ -1045,7 +1057,8 @@
     }
     steps.appendChild(ol);
     if (r.tip) steps.appendChild(el("div", "tipbox", "<b>💡</b> " + r.tip[L]));
-    sheet.appendChild(steps);
+    body.appendChild(steps);
+    sheet.appendChild(body);
   }
 
   function render(dir) {
